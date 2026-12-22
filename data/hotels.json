@@ -1,0 +1,159 @@
+[
+  {
+    "hotel_id": "HTL-401",
+    "name": "Azure Tide Beach Resort",
+    "city": "Goa",
+    "location": "Calangute Beach Road, North Goa",
+    "tier": "Luxury",
+    "price_per_night": 6800,
+    "rooms_available": 12,
+    "total_rooms": 18,
+    "rating": 4.8,
+    "amenities": [
+      "Infinity Pool",
+      "Beach Access",
+      "Free Breakfast",
+      "Spa",
+      "Wi-Fi"
+    ],
+    "description": "Upscale sea-facing resort with sunset infinity pool, airy suites, and direct beach access.",
+    "image": "images/hotel-luxury.jpg"
+  },
+  {
+    "hotel_id": "HTL-402",
+    "name": "Palm Breeze Budget Inn",
+    "city": "Goa",
+    "location": "Baga Lane, North Goa",
+    "tier": "Budget",
+    "price_per_night": 1850,
+    "rooms_available": 15,
+    "total_rooms": 20,
+    "rating": 4.3,
+    "amenities": [
+      "Free Wi-Fi",
+      "AC Rooms",
+      "24x7 Front Desk",
+      "Parking"
+    ],
+    "description": "Clean, bright, pocket-friendly stay just a short walk from Baga Beach and local cafes.",
+    "image": "images/hotel-budget.jpg"
+  },
+  {
+    "hotel_id": "HTL-403",
+    "name": "Rajputana Heritage Haveli",
+    "city": "Jaipur",
+    "location": "Bani Park, Near Hawa Mahal",
+    "tier": "Luxury",
+    "price_per_night": 5400,
+    "rooms_available": 8,
+    "total_rooms": 12,
+    "rating": 4.7,
+    "amenities": [
+      "Rooftop Dining",
+      "Pool",
+      "Free Breakfast",
+      "Wi-Fi",
+      "Airport Shuttle"
+    ],
+    "description": "Restored sandstone heritage stay blending royal Rajasthani architecture with modern comforts.",
+    "image": "images/dest-jaipur.jpg"
+  },
+  {
+    "hotel_id": "HTL-404",
+    "name": "Pink City Comfort Stay",
+    "city": "Jaipur",
+    "location": "MI Road, Central Jaipur",
+    "tier": "Budget",
+    "price_per_night": 1499,
+    "rooms_available": 18,
+    "total_rooms": 24,
+    "rating": 4.2,
+    "amenities": [
+      "Free Wi-Fi",
+      "AC Rooms",
+      "Workspace",
+      "Housekeeping"
+    ],
+    "description": "Well-connected city hotel ideal for students, families, and weekend sightseeing trips.",
+    "image": "images/hotel-budget.jpg"
+  },
+  {
+    "hotel_id": "HTL-405",
+    "name": "Pinecrest Himalayan Retreat",
+    "city": "Manali",
+    "location": "Old Manali Valley Road",
+    "tier": "Luxury",
+    "price_per_night": 5900,
+    "rooms_available": 9,
+    "total_rooms": 14,
+    "rating": 4.8,
+    "amenities": [
+      "Mountain View",
+      "Heated Rooms",
+      "Breakfast",
+      "Bonfire",
+      "Wi-Fi"
+    ],
+    "description": "Cozy timber-and-glass mountain retreat overlooking snow-covered peaks and cedar forests.",
+    "image": "images/dest-manali.jpg"
+  },
+  {
+    "hotel_id": "HTL-406",
+    "name": "Lagoon Horizon Resort",
+    "city": "Kochi",
+    "location": "Fort Kochi Backwaters",
+    "tier": "Luxury",
+    "price_per_night": 6200,
+    "rooms_available": 10,
+    "total_rooms": 15,
+    "rating": 4.7,
+    "amenities": [
+      "Backwater View",
+      "Pool",
+      "Ayurveda Spa",
+      "Breakfast",
+      "Wi-Fi"
+    ],
+    "description": "Tranquil waterfront getaway with curated houseboat tours and authentic Kerala cuisine.",
+    "image": "images/dest-kerala.jpg"
+  },
+  {
+    "hotel_id": "HTL-407",
+    "name": "Marine Crest Grand Hotel",
+    "city": "Mumbai",
+    "location": "Bandra West, Mumbai",
+    "tier": "Luxury",
+    "price_per_night": 7900,
+    "rooms_available": 11,
+    "total_rooms": 20,
+    "rating": 4.9,
+    "amenities": [
+      "Rooftop Pool",
+      "Gym",
+      "Fine Dining",
+      "Wi-Fi",
+      "Valet Parking"
+    ],
+    "description": "Contemporary skyline hotel with executive lounges and quick access to business districts.",
+    "image": "images/hotel-luxury.jpg"
+  },
+  {
+    "hotel_id": "HTL-408",
+    "name": "TechPark Express Stay",
+    "city": "Bengaluru",
+    "location": "Indiranagar 100 Feet Road",
+    "tier": "Budget",
+    "price_per_night": 2199,
+    "rooms_available": 14,
+    "total_rooms": 22,
+    "rating": 4.4,
+    "amenities": [
+      "High-Speed Wi-Fi",
+      "AC Rooms",
+      "Work Desk",
+      "Breakfast Option"
+    ],
+    "description": "Minimalist, spotless boutique stay close to metro stations, cafes, and tech hubs.",
+    "image": "images/hotel-budget.jpg"
+  }
+]

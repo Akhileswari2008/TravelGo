@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Create Account – {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-9">
+        <div class="auth-card row g-0">
+          <!-- Brand Side Panel -->
+          <div class="col-md-5 auth-side-panel d-none d-md-flex">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-4">
+                <span class="tg-brand-icon bg-white text-primary" style="background:#fff !important;">
+                  <i class="fa-solid fa-paper-plane text-primary"></i>
+                </span>
+                <span class="fs-4 fw-bold text-white">TravelGo</span>
+              </div>
+              <h3 class="text-white fw-bold mb-3">Start booking smarter in one place.</h3>
+              <p class="text-white-50 small mb-4">
+                Create your free TravelGo demo account to book buses, flights, trains, and hotels—and manage all confirmations from a single dashboard.
+              </p>
+              <ul class="list-unstyled small text-white d-flex flex-column gap-2">
+                <li><i class="fa-solid fa-circle-check text-info me-2"></i>Interactive bus seat selection</li>
+                <li><i class="fa-solid fa-circle-check text-info me-2"></i>Instant unique booking IDs</li>
+                <li><i class="fa-solid fa-circle-check text-info me-2"></i>Easy cancellation & status tracking</li>
+                <li><i class="fa-solid fa-circle-check text-info me-2"></i>Secure password hashing & sessions</li>
+              </ul>
+            </div>
+            <div class="small text-white-50 pt-3 border-top border-white border-opacity-25">
+              Project by Team {{ team_name }} · B.Tech CSE
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <div class="col-md-7 p-4 p-lg-5">
+            <h3 class="fw-bold mb-1">Create your account</h3>
+            <p class="text-muted small mb-4">Already have an account? <a href="{{ url_for('login') }}" class="fw-semibold text-primary">Log in here</a></p>
+
+            <form method="POST" action="{{ url_for('register') }}" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+              <div class="mb-3">
+                <label for="reg-name" class="form-label">Full Name</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-regular fa-user text-muted"></i></span>
+                  <input type="text" class="form-control" id="reg-name" name="full_name" value="{{ form_data.full_name }}" placeholder="e.g. Aarav Sharma" minlength="2" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="reg-email" class="form-label">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-regular fa-envelope text-muted"></i></span>
+                  <input type="email" class="form-control" id="reg-email" name="email" value="{{ form_data.email }}" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="reg-phone" class="form-label">Phone Number (10 digits)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-solid fa-phone text-muted"></i></span>
+                  <input type="tel" class="form-control" id="reg-phone" name="phone" value="{{ form_data.phone }}" placeholder="9876543210" maxlength="13" required>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                  <label for="reg-password" class="form-label">Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="reg-password" name="password" placeholder="Min. 8 chars" minlength="8" required>
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#reg-password" aria-label="Show password">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="reg-confirm-password" class="form-label">Confirm Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="reg-confirm-password" name="confirm_password" placeholder="Re-enter password" minlength="8" required>
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#reg-confirm-password" aria-label="Show password">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-12 mt-1">
+                  <div id="password-match-feedback" class="form-text">Use at least 8 characters. Passwords are stored securely using hashing.</div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-tg-primary w-100 py-2 fs-6">
+                <i class="fa-solid fa-user-plus me-2"></i> Create Demo Account
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+  <!-- Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <span class="text-primary fw-bold small text-uppercase">Traveller Dashboard</span>
+      <h2 class="fw-bold mb-1">Welcome, {{ current_user.name }}!</h2>
+      <p class="text-muted mb-0 small">{{ current_user.email }} · Active storage: <strong class="text-uppercase">{{ storage_mode }}</strong></p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url_for('my_bookings') }}" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
+        <i class="fa-solid fa-ticket me-1"></i> My Bookings
+      </a>
+      <a href="{{ url_for('index') }}" class="btn btn-tg-primary rounded-pill px-3">
+        <i class="fa-solid fa-plus me-1"></i> New Booking
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-icon bg-primary-subtle text-primary"><i class="fa-solid fa-receipt"></i></div>
+        <div>
+          <div class="text-muted small fw-semibold">Total Bookings</div>
+          <div class="fs-3 fw-bold">{{ total_bookings }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-icon bg-success-subtle text-success"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+          <div class="text-muted small fw-semibold">Confirmed</div>
+          <div class="fs-3 fw-bold">{{ active_count }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-icon bg-danger-subtle text-danger"><i class="fa-solid fa-ban"></i></div>
+        <div>
+          <div class="text-muted small fw-semibold">Cancelled</div>
+          <div class="fs-3 fw-bold">{{ cancelled_count }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#f5f3ff; color:#7c3aed;"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div>
+          <div class="text-muted small fw-semibold">Demo Value</div>
+          <div class="fs-4 fw-bold">{{ total_spent | inr }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Book by Category -->
+  <div class="row g-3 mb-4">
+    {% for key, meta in category_meta.items() %}
+      <div class="col-6 col-lg-3">
+        <a href="{{ url_for(meta.route) }}" class="category-card cat-{{ key }} p-3">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="cat-icon-box {{ key }} mb-0" style="width:42px; height:42px; font-size:1.1rem;">
+              <i class="fa-solid {{ meta.icon }}"></i>
+            </div>
+            <span class="cat-badge {{ key }}">{{ by_category[key] }} Active</span>
+          </div>
+          <div class="fw-bold">Book {{ meta.plural }}</div>
+          <div class="small text-muted">Browse available options &rarr;</div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="row g-4">
+    <!-- Recent Bookings -->
+    <div class="col-lg-8">
+      <div class="tg-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0"><i class="fa-solid fa-clock-rotate-left me-2 text-primary"></i>Recent Bookings</h5>
+          <a href="{{ url_for('my_bookings') }}" class="small fw-semibold text-primary">View all &rarr;</a>
+        </div>
+
+        {% if bookings %}
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Category</th>
+                  <th>Details</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody class="small">
+                {% for b in bookings %}
+                  <tr>
+                    <td class="fw-bold text-nowrap">{{ b.booking_id }}</td>
+                    <td>
+                      <span class="cat-badge {{ b.category }}">
+                        <i class="fa-solid {{ category_meta[b.category].icon if b.category in category_meta else 'fa-ticket' }}"></i>
+                        {{ b.category | capitalize }}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="fw-semibold">{{ b.title }}</div>
+                      <div class="text-muted">{{ b.travel_date }}</div>
+                    </td>
+                    <td class="fw-bold">{{ b.total_amount | inr }}</td>
+                    <td>
+                      <span class="status-badge {{ 'confirmed' if b.status == 'Confirmed' else 'cancelled' }}">
+                        <i class="fa-solid {{ 'fa-check' if b.status == 'Confirmed' else 'fa-xmark' }}"></i>
+                        {{ b.status }}
+                      </span>
+                    </td>
+                    <td class="text-end">
+                      <a href="{{ url_for('booking_confirmation', booking_id=b.booking_id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-center py-5 text-muted">
+            <i class="fa-solid fa-suitcase-rolling fa-2x mb-3 opacity-50"></i>
+            <h6 class="fw-bold text-dark">No bookings yet</h6>
+            <p class="small mb-3">Choose a travel mode above to make your first demo booking.</p>
+            <a href="{{ url_for('buses') }}" class="btn btn-sm btn-cat-bus px-3">Explore Buses</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Notification Log -->
+    <div class="col-lg-4">
+      <div class="tg-card p-4 h-100">
+        <h5 class="fw-bold mb-2"><i class="fa-solid fa-bell me-2 text-warning"></i>Notifications</h5>
+        {% if storage_mode == 'aws' %}
+          <p class="small text-muted">
+            Connected to <strong>Amazon SNS</strong>. Booking confirmations and cancellations are published directly to your configured SNS topic.
+          </p>
+        {% else %}
+          <p class="small text-muted mb-3">
+            <strong>Local Simulation Mode:</strong> Events below are logged in <code>data/notifications.log</code>. No real emails are sent.
+          </p>
+          {% if recent_notifications %}
+            <div class="d-flex flex-column gap-2">
+              {% for line in recent_notifications %}
+                <div class="p-2 bg-light border rounded-3 small text-break" style="font-family: monospace; font-size: 0.74rem;">
+                  {{ line }}
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="p-3 bg-light rounded-3 text-center text-muted small">
+              No simulated notifications yet. Make or cancel a booking to see events logged here.
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

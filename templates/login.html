@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Login – {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9 col-xl-8">
+        <div class="auth-card row g-0">
+          <!-- Brand Side Panel -->
+          <div class="col-md-5 auth-side-panel d-none d-md-flex">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-4">
+                <span class="tg-brand-icon" style="background:#fff !important;">
+                  <i class="fa-solid fa-paper-plane text-primary"></i>
+                </span>
+                <span class="fs-4 fw-bold text-white">TravelGo</span>
+              </div>
+              <h3 class="text-white fw-bold mb-3">Welcome back, traveller!</h3>
+              <p class="text-white-50 small mb-4">
+                Sign in to access your TravelGo dashboard, view active tickets, book new journeys, or cancel demo reservations.
+              </p>
+              <div class="p-3 rounded-3 bg-white bg-opacity-10 small text-white">
+                <div class="fw-bold mb-1"><i class="fa-solid fa-lock me-1"></i> Protected Session</div>
+                Your login uses password hashing, HTTP-only session cookies, and CSRF protection.
+              </div>
+            </div>
+            <div class="small text-white-50 pt-3 border-top border-white border-opacity-25">
+              Storage mode: <strong class="text-white text-uppercase">{{ storage_mode }}</strong>
+            </div>
+          </div>
+
+          <!-- Login Form -->
+          <div class="col-md-7 p-4 p-lg-5 d-flex flex-column justify-content-center">
+            <h3 class="fw-bold mb-1">Sign in to TravelGo</h3>
+            <p class="text-muted small mb-4">New here? <a href="{{ url_for('register') }}" class="fw-semibold text-primary">Create a free account</a></p>
+
+            <form method="POST" action="{{ url_for('login') }}" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="next" value="{{ next_url }}">
+
+              <div class="mb-3">
+                <label for="login-email" class="form-label">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-regular fa-envelope text-muted"></i></span>
+                  <input type="email" class="form-control" id="login-email" name="email" value="{{ email }}" placeholder="you@example.com" required autofocus>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="login-password" class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-solid fa-key text-muted"></i></span>
+                  <input type="password" class="form-control" id="login-password" name="password" placeholder="Enter your password" required>
+                  <button class="btn btn-outline-secondary" type="button" data-toggle-password="#login-password" aria-label="Show password">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-tg-primary w-100 py-2 fs-6">
+                <i class="fa-solid fa-right-to-bracket me-2"></i> Log In
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
