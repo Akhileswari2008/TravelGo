@@ -65,7 +65,6 @@ except ImportError:
 # =============================================================================
 
 BASE_DIR = Path(__file__).resolve().parent
-<<<<<<< HEAD
 
 
 def _resolve_local_data_dir() -> Path:
@@ -99,11 +98,6 @@ def _resolve_local_data_dir() -> Path:
 
 
 LOCAL_DATA_DIR = _resolve_local_data_dir()
-=======
-LOCAL_DATA_DIR = Path(os.getenv("LOCAL_DATA_DIR", BASE_DIR / "data"))
-if not LOCAL_DATA_DIR.is_absolute():
-    LOCAL_DATA_DIR = BASE_DIR / LOCAL_DATA_DIR
->>>>>>> 3746ac7d1ef77ff8f050267c268e0d0dd00aadca
 
 STORAGE_MODE = os.getenv("STORAGE_MODE", "local").strip().lower()
 if STORAGE_MODE not in {"local", "aws"}:
@@ -118,16 +112,11 @@ SNS_TOPIC_ARN = os.getenv("SNS_TOPIC_ARN", "").strip()
 
 
 def _load_or_create_secret_key() -> str:
-<<<<<<< HEAD
     """Use SECRET_KEY from environment, or persist a random local key when writable."""
-=======
-    """Use SECRET_KEY from environment, or persist a random local key for dev restarts."""
->>>>>>> 3746ac7d1ef77ff8f050267c268e0d0dd00aadca
     env_key = os.getenv("SECRET_KEY", "").strip()
     if env_key and env_key != "replace-this-with-a-long-random-secret-key":
         return env_key
 
-<<<<<<< HEAD
     key_file = LOCAL_DATA_DIR / ".secret_key"
     try:
         if key_file.exists():
@@ -143,17 +132,6 @@ def _load_or_create_secret_key() -> str:
         key_file.write_text(generated, encoding="utf-8")
     except OSError:
         pass
-=======
-    LOCAL_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    key_file = LOCAL_DATA_DIR / ".secret_key"
-    if key_file.exists():
-        saved_key = key_file.read_text(encoding="utf-8").strip()
-        if saved_key:
-            return saved_key
-
-    generated = secrets.token_hex(32)
-    key_file.write_text(generated, encoding="utf-8")
->>>>>>> 3746ac7d1ef77ff8f050267c268e0d0dd00aadca
     return generated
 
 
