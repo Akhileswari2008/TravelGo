@@ -1,0 +1,24 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & secrets
+.env
+*.pem
+*.key
+
+# Local runtime data (keep .gitkeep if desired)
+data/*.json
+data/*.log
+!data/.gitkeep
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

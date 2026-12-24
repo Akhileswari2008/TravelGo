@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ app_name }} – Cloud-Based Travel Booking Platform{% endblock %}</title>
+  <meta name="description" content="TravelGo by Team Pathbreakers – Unified cloud-based booking platform for buses, flights, trains, and hotels.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome 6.5 Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+  <!-- TravelGo Custom Styles -->
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg tg-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand tg-brand" href="{{ url_for('index') }}">
+        <span class="tg-brand-icon"><i class="fa-solid fa-paper-plane"></i></span>
+        <span>Travel<span class="accent">Go</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link nav-bus {% if request.endpoint == 'buses' %}active{% endif %}" href="{{ url_for('buses') }}">
+              <i class="fa-solid fa-bus text-danger"></i> Buses
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link nav-flight {% if request.endpoint == 'flights' %}active{% endif %}" href="{{ url_for('flights') }}">
+              <i class="fa-solid fa-plane text-primary"></i> Flights
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link nav-train {% if request.endpoint == 'trains' %}active{% endif %}" href="{{ url_for('trains') }}">
+              <i class="fa-solid fa-train text-success"></i> Trains
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link tg-nav-link nav-hotel {% if request.endpoint == 'hotels' %}active{% endif %}" href="{{ url_for('hotels') }}">
+              <i class="fa-solid fa-hotel" style="color: #7c3aed;"></i> Hotels
+            </a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
+          {% if storage_mode == 'aws' %}
+            <span class="mode-pill aws align-self-start align-self-lg-center" title="Connected to Amazon DynamoDB & SNS">
+              <i class="fa-brands fa-aws"></i> AWS Cloud
+            </span>
+          {% else %}
+            <span class="mode-pill local align-self-start align-self-lg-center" title="Running in local demo mode with persistent JSON files">
+              <i class="fa-solid fa-database"></i> Local Demo
+            </span>
+          {% endif %}
+
+          {% if current_user %}
+            <div class="dropdown">
+              <button class="btn btn-light border rounded-pill px-3 py-2 fw-semibold dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa-solid fa-circle-user text-primary fs-5"></i>
+                <span class="text-truncate" style="max-width: 130px;">{{ current_user.name }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-2">
+                <li class="px-3 py-2 border-bottom">
+                  <div class="fw-bold small text-dark">{{ current_user.name }}</div>
+                  <div class="text-muted small text-truncate" style="max-width: 210px;">{{ current_user.email }}</div>
+                </li>
+                <li>
+                  <a class="dropdown-item py-2" href="{{ url_for('dashboard') }}">
+                    <i class="fa-solid fa-gauge-high me-2 text-primary"></i> Dashboard
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item py-2" href="{{ url_for('my_bookings') }}">
+                    <i class="fa-solid fa-ticket me-2 text-primary"></i> My Bookings
+                  </a>
+                </li>
+                <li><hr class="dropdown-divider my-1"></li>
+                <li>
+                  <form action="{{ url_for('logout') }}" method="POST" class="m-0">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="dropdown-item py-2 text-danger fw-semibold">
+                      <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+                    </button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
+              <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-tg-primary rounded-pill px-3">
+              <i class="fa-solid fa-user-plus me-1"></i> Register
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container mt-3 no-print">
+        {% for category, message in messages %}
+          {% set bs_cat = category if category in ['success', 'danger', 'warning', 'info'] else 'info' %}
+          {% set icon = 'fa-circle-check' if bs_cat == 'success' else ('fa-circle-exclamation' if bs_cat == 'danger' else ('fa-triangle-exclamation' if bs_cat == 'warning' else 'fa-circle-info')) %}
+          <div class="alert alert-{{ bs_cat }} alert-dismissible fade show shadow-sm border-0 rounded-3 d-flex align-items-center gap-2 {% if bs_cat in ['success', 'info'] %}auto-dismiss{% endif %}" role="alert">
+            <i class="fa-solid {{ icon }}"></i>
+            <div>{{ message }}</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Page Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="tg-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="tg-brand-icon"><i class="fa-solid fa-paper-plane"></i></span>
+            <h5 class="mb-0">TravelGo</h5>
+          </div>
+          <p class="small mb-3">
+            A unified cloud-based travel booking platform for buses, flights, trains, and hotels.
+            Built as a B.Tech CSE college project by <strong>Team {{ team_name }}</strong>.
+          </p>
+          <span class="badge bg-warning text-dark fw-semibold px-2 py-1">
+            <i class="fa-solid fa-flask me-1"></i> Demo Project – No Real Payments
+          </span>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6 class="mb-3">Book Travel</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="{{ url_for('buses') }}"><i class="fa-solid fa-bus me-2 text-danger"></i>Buses</a></li>
+            <li><a href="{{ url_for('flights') }}"><i class="fa-solid fa-plane me-2 text-primary"></i>Flights</a></li>
+            <li><a href="{{ url_for('trains') }}"><i class="fa-solid fa-train me-2 text-success"></i>Trains</a></li>
+            <li><a href="{{ url_for('hotels') }}"><i class="fa-solid fa-hotel me-2" style="color:#a78bfa;"></i>Hotels</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="mb-3">Account & Help</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            {% if current_user %}
+              <li><a href="{{ url_for('dashboard') }}">My Dashboard</a></li>
+              <li><a href="{{ url_for('my_bookings') }}">My Bookings</a></li>
+            {% else %}
+              <li><a href="{{ url_for('login') }}">Login</a></li>
+              <li><a href="{{ url_for('register') }}">Create Account</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('health') }}" target="_blank" rel="noopener">System Health API</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h6 class="mb-3">Cloud Stack & Contact</h6>
+          <p class="small mb-2">
+            <i class="fa-brands fa-aws me-2 text-info"></i>
+            AWS DynamoDB · SNS · EC2 · IAM
+          </p>
+          <p class="small mb-2">
+            <i class="fa-solid fa-users me-2 text-info"></i>
+            Team {{ team_name }} (B.Tech CSE)
+          </p>
+          <p class="small mb-0">
+            <i class="fa-solid fa-envelope me-2 text-info"></i>
+            support@travelgo-demo.local
+          </p>
+        </div>
+      </div>
+
+      <hr class="footer-divider my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small gap-2">
+        <div>&copy; 2026 {{ app_name }} · Team {{ team_name }}. All bookings shown are demonstration records.</div>
+        <div>
+          Active Mode:
+          <strong class="text-white text-uppercase">{{ storage_mode }}</strong>
+          {% if storage_mode == 'local' %}(Simulated notifications only){% else %}(Amazon SNS notifications){% endif %}
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- TravelGo Custom JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

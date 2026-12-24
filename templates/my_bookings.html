@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}My Bookings – {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+  <!-- Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <span class="text-primary fw-bold small text-uppercase">Booking History</span>
+      <h2 class="fw-bold mb-1">My Bookings</h2>
+      <p class="text-muted small mb-0">View ticket summaries, print confirmations, or cancel active demo reservations.</p>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-tg-primary rounded-pill px-4">
+      <i class="fa-solid fa-plus me-1"></i> Book New Trip
+    </a>
+  </div>
+
+  <!-- Filters -->
+  <div class="tg-card p-3 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="small fw-bold text-muted me-1">Category:</span>
+        <a href="{{ url_for('my_bookings', status=status_filter) }}"
+           class="btn btn-sm rounded-pill {% if not category_filter %}btn-tg-primary{% else %}btn-outline-secondary{% endif %}">
+          All
+        </a>
+        {% for key, meta in category_meta.items() %}
+          <a href="{{ url_for('my_bookings', category=key, status=status_filter) }}"
+             class="btn btn-sm rounded-pill {% if category_filter == key %}btn-cat-{{ key }}{% else %}btn-outline-secondary{% endif %}">
+            <i class="fa-solid {{ meta.icon }} me-1"></i> {{ meta.plural }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="small fw-bold text-muted me-1">Status:</span>
+        <a href="{{ url_for('my_bookings', category=category_filter) }}"
+           class="btn btn-sm rounded-pill {% if not status_filter %}btn-dark{% else %}btn-outline-secondary{% endif %}">
+          All
+        </a>
+        <a href="{{ url_for('my_bookings', category=category_filter, status='confirmed') }}"
+           class="btn btn-sm rounded-pill {% if status_filter == 'confirmed' %}btn-success{% else %}btn-outline-success{% endif %}">
+          Confirmed
+        </a>
+        <a href="{{ url_for('my_bookings', category=category_filter, status='cancelled') }}"
+           class="btn btn-sm rounded-pill {% if status_filter == 'cancelled' %}btn-danger{% else %}btn-outline-danger{% endif %}">
+          Cancelled
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookings List -->
+  {% if bookings %}
+    <div class="d-flex flex-column gap-3">
+      {% for b in bookings %}
+        <div class="trip-card {{ b.category }}">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-3">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="cat-badge {{ b.category }}">
+                  <i class="fa-solid {{ category_meta[b.category].icon if b.category in category_meta else 'fa-ticket' }}"></i>
+                  {{ b.category | capitalize }}
+                </span>
+                <span class="status-badge {{ 'confirmed' if b.status == 'Confirmed' else 'cancelled' }}">
+                  <i class="fa-solid {{ 'fa-check' if b.status == 'Confirmed' else 'fa-xmark' }}"></i>
+                  {{ b.status }}
+                </span>
+              </div>
+              <div class="fw-bold small text-primary">{{ b.booking_id }}</div>
+              <div class="small text-muted">Booked: {{ b.booked_at }}</div>
+            </div>
+
+            <div class="col-lg-5">
+              <h5 class="fw-bold mb-1">{{ b.title }}</h5>
+              <div class="small text-muted mb-1">{{ b.subtitle }}</div>
+              <div class="small">
+                <i class="fa-regular fa-calendar me-1"></i>
+                {% if b.category == 'hotel' %}
+                  {{ b.details.check_in }} &rarr; {{ b.details.check_out }} ({{ b.details.nights }} night{% if b.details.nights != 1 %}s{% endif %}, {{ b.details.rooms }} room{% if b.details.rooms != 1 %}s{% endif %})
+                {% else %}
+                  {{ b.travel_date }} · {{ b.details.departure_time }} - {{ b.details.arrival_time }}
+                {% endif %}
+              </div>
+              {% if b.category == 'bus' and b.selected_seats %}
+                <div class="small text-danger fw-semibold mt-1">
+                  <i class="fa-solid fa-chair me-1"></i> Seats: {{ b.selected_seats | join(', ') }}
+                </div>
+              {% elif b.category == 'train' and b.details.travel_class_label %}
+                <div class="small text-success fw-semibold mt-1">
+                  <i class="fa-solid fa-couch me-1"></i> {{ b.details.travel_class_label }} · {{ b.details.passengers }} pax
+                </div>
+              {% endif %}
+              {% if b.status == 'Cancelled' and b.cancelled_at %}
+                <div class="small text-danger mt-1">Cancelled on {{ b.cancelled_at }}</div>
+              {% endif %}
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+              <div class="price-figure mb-2">{{ b.total_amount | inr }}</div>
+              <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+                <a href="{{ url_for('booking_confirmation', booking_id=b.booking_id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                  <i class="fa-solid fa-eye me-1"></i> View Details
+                </a>
+                {% if b.status == 'Confirmed' %}
+                  <form action="{{ url_for('cancel_booking', booking_id=b.booking_id) }}" method="POST"
+                        data-confirm="Are you sure you want to cancel booking {{ b.booking_id }}?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                      <i class="fa-solid fa-ban me-1"></i> Cancel
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="tg-card p-5 text-center">
+      <i class="fa-solid fa-ticket fa-2x text-primary opacity-50 mb-3"></i>
+      <h5 class="fw-bold">No bookings found</h5>
+      <p class="text-muted small mb-3">
+        {% if category_filter or status_filter %}
+          No bookings match the selected filters. Try viewing all bookings.
+        {% else %}
+          You haven't made any demo bookings yet. Start exploring buses, flights, trains, or hotels!
+        {% endif %}
+      </p>
+      {% if category_filter or status_filter %}
+        <a href="{{ url_for('my_bookings') }}" class="btn btn-outline-primary rounded-pill px-4">Reset Filters</a>
+      {% else %}
+        <a href="{{ url_for('index') }}" class="btn btn-tg-primary rounded-pill px-4">Explore TravelGo</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

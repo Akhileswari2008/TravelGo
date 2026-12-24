@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+{% block title %}
+  {% if mode == 'confirmation' %}Booking Confirmed {{ booking.booking_id }}{% else %}Book {{ meta.label }} – {{ app_name }}{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+  {% if mode == 'confirmation' %}
+    <!-- ==================== BOOKING CONFIRMATION VIEW ==================== -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="tg-card overflow-hidden">
+          {% if booking.status == 'Confirmed' %}
+            <div class="confirmation-banner">
+              <div class="mb-2"><i class="fa-solid fa-circle-check fa-3x"></i></div>
+              <h2 class="text-white fw-bold mb-1">Booking Confirmed!</h2>
+              <p class="mb-2 text-white-50">Your demonstration booking has been saved successfully.</p>
+              <div class="d-inline-block bg-white text-dark rounded-pill px-4 py-2 fw-bold shadow-sm mt-1">
+                Booking ID: {{ booking.booking_id }}
+              </div>
+            </div>
+          {% else %}
+            <div class="p-4 text-center text-white" style="background: linear-gradient(135deg, #b91c1c, #dc2626);">
+              <div class="mb-2"><i class="fa-solid fa-ban fa-3x"></i></div>
+              <h2 class="text-white fw-bold mb-1">Booking Cancelled</h2>
+              <div class="d-inline-block bg-white text-dark rounded-pill px-4 py-2 fw-bold shadow-sm mt-1">
+                Booking ID: {{ booking.booking_id }}
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="p-4 p-lg-5">
+            <div class="demo-ribbon mb-4">
+              <i class="fa-solid fa-flask me-1"></i>
+              <strong>Demo Booking Notice:</strong> No real payment was processed. This ticket is generated for college project demonstration.
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom">
+              <div>
+                <span class="cat-badge {{ booking.category }} mb-2">
+                  <i class="fa-solid {{ meta.icon }}"></i> {{ booking.category | capitalize }}
+                </span>
+                <h4 class="fw-bold mb-1">{{ booking.title }}</h4>
+                <div class="small text-muted">{{ booking.subtitle }}</div>
+              </div>
+              <div class="text-md-end">
+                <div class="small text-muted">Total Amount</div>
+                <div class="price-figure">{{ booking.total_amount | inr }}</div>
+              </div>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="row g-3 mb-4 small">
+              <div class="col-sm-6">
+                <div class="text-muted text-uppercase fw-bold" style="font-size:0.72rem;">Primary Passenger / Guest</div>
+                <div class="fw-semibold fs-6">{{ booking.passenger_name }}</div>
+              </div>
+              <div class="col-sm-6">
+                <div class="text-muted text-uppercase fw-bold" style="font-size:0.72rem;">Contact</div>
+                <div class="fw-semibold">{{ booking.contact_email }}</div>
+                <div class="text-muted">{{ booking.contact_phone }}</div>
+              </div>
+              <div class="col-sm-6">
+                <div class="text-muted text-uppercase fw-bold" style="font-size:0.72rem;">
+                  {% if booking.category == 'hotel' %}Stay Dates{% else %}Journey Date{% endif %}
+                </div>
+                <div class="fw-semibold">
+                  {% if booking.category == 'hotel' %}
+                    {{ booking.details.check_in }} to {{ booking.details.check_out }} ({{ booking.details.nights }} night{% if booking.details.nights != 1 %}s{% endif %})
+                  {% else %}
+                    {{ booking.travel_date }} · {{ booking.details.departure_time }} &rarr; {{ booking.details.arrival_time }}
+                  {% endif %}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="text-muted text-uppercase fw-bold" style="font-size:0.72rem;">Selection</div>
+                <div class="fw-semibold">
+                  {% if booking.category == 'bus' %}
+                    Seats: {{ booking.selected_seats | join(', ') }} ({{ booking.details.passengers }} pax)
+                  {% elif booking.category == 'flight' %}
+                    {{ booking.details.cabin_class }} · {{ booking.details.passengers }} passenger{% if booking.details.passengers != 1 %}s{% endif %}
+                  {% elif booking.category == 'train' %}
+                    {{ booking.details.travel_class_label }} · {{ booking.details.passengers }} passenger{% if booking.details.passengers != 1 %}s{% endif %}
+                  {% elif booking.category == 'hotel' %}
+                    {{ booking.details.rooms }} room{% if booking.details.rooms != 1 %}s{% endif %} · {{ booking.details.guests }} guest{% if booking.details.guests != 1 %}s{% endif %} ({{ booking.details.tier }})
+                  {% endif %}
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="text-muted text-uppercase fw-bold" style="font-size:0.72rem;">Booked At</div>
+                <div class="fw-semibold">{{ booking.booked_at }}</div>
+              </div>
+              <div class="col-sm-6">
+                <div class="text-muted text-uppercase fw-bold" style="font-size:0.72rem;">Status</div>
+                <span class="status-badge {{ 'confirmed' if booking.status == 'Confirmed' else 'cancelled' }}">
+                  {{ booking.status }}
+                </span>
+                {% if booking.cancelled_at %}
+                  <span class="text-muted ms-1">on {{ booking.cancelled_at }}</span>
+                {% endif %}
+              </div>
+              {% if booking.special_note %}
+                <div class="col-12">
+                  <div class="text-muted text-uppercase fw-bold" style="font-size:0.72rem;">Special Request</div>
+                  <div class="p-2 bg-light rounded">{{ booking.special_note }}</div>
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- Notification Status -->
+            {% if booking.notification %}
+              <div class="p-3 bg-light border rounded-3 small mb-4">
+                <div class="fw-bold text-dark mb-1">
+                  <i class="fa-solid fa-bell text-warning me-1"></i> Notification Status
+                </div>
+                <div class="text-muted">{{ booking.notification.status_text }}</div>
+              </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap justify-content-between gap-2 no-print">
+              <div class="d-flex flex-wrap gap-2">
+                <a href="{{ url_for('my_bookings') }}" class="btn btn-tg-primary px-4">
+                  <i class="fa-solid fa-ticket me-1"></i> Go to My Bookings
+                </a>
+                <button type="button" class="btn btn-outline-secondary px-3" onclick="window.print()">
+                  <i class="fa-solid fa-print me-1"></i> Print Ticket
+                </button>
+              </div>
+              {% if booking.status == 'Confirmed' %}
+                <form action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}" method="POST"
+                      data-confirm="Cancel booking {{ booking.booking_id }}? This will update its status to Cancelled.">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-outline-danger px-3">
+                    <i class="fa-solid fa-ban me-1"></i> Cancel Booking
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+    <!-- ==================== BOOKING FORM VIEW ==================== -->
+    <div class="mb-3">
+      <a href="{{ url_for(meta.route) }}" class="small fw-semibold text-muted">
+        <i class="fa-solid fa-arrow-left me-1"></i> Back to {{ meta.plural }}
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left: Booking Form -->
+      <div class="col-lg-8">
+        <div class="tg-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 border-bottom pb-3 mb-4">
+            <div>
+              <span class="cat-badge {{ category }} mb-2">
+                <i class="fa-solid {{ meta.icon }}"></i> {{ category | capitalize }} Booking
+              </span>
+              {% if category == 'hotel' %}
+                <h3 class="fw-bold mb-1">{{ item.name }}</h3>
+                <div class="small text-muted"><i class="fa-solid fa-location-dot me-1"></i>{{ item.location }}, {{ item.city }} · {{ item.tier }}</div>
+              {% else %}
+                <h3 class="fw-bold mb-1">{{ item.origin }} &rarr; {{ item.destination }}</h3>
+                <div class="small text-muted">
+                  {% if category == 'train' %}#{{ item.train_number }} · {% endif %}
+                  {{ item.operator }} · {{ item.service_name }} · {{ item.departure_time }} - {{ item.arrival_time }} ({{ item.duration }})
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <form method="POST" action="{{ url_for('book_item', category=category, item_id=item.hotel_id if category == 'hotel' else item.trip_id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <!-- Category-Specific Selection Controls -->
+            {% if category == 'bus' %}
+              <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                  <label for="booking-travel-date" class="form-label">Journey Date</label>
+                  <input type="date" class="form-control" id="booking-travel-date" name="travel_date" value="{{ travel_date }}" min="{{ today_iso }}" required>
+                  <div class="form-text">Changing date refreshes live booked seats automatically.</div>
+                </div>
+                <div class="col-sm-6 d-flex align-items-center">
+                  <div class="demo-ribbon w-100 small">
+                    <i class="fa-solid fa-circle-info me-1"></i> Click available seats below (up to 6 per booking).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Bus Seat Map -->
+              <input type="hidden" id="selected-seats-input" name="selected_seats" value="{{ form_values.get('selected_seats', '') }}">
+              <div class="bus-seat-map-wrapper mb-4" id="bus-seat-map" data-trip-id="{{ item.trip_id }}" data-unit-price="{{ item.base_price }}">
+                <div class="d-flex flex-wrap justify-content-center gap-3 small mb-3">
+                  <span class="d-inline-flex align-items-center gap-1"><span class="seat-legend-swatch available"></span> Available</span>
+                  <span class="d-inline-flex align-items-center gap-1"><span class="seat-legend-swatch selected"></span> Selected</span>
+                  <span class="d-inline-flex align-items-center gap-1"><span class="seat-legend-swatch booked"></span> Booked</span>
+                </div>
+
+                <div class="bus-cabin">
+                  <div class="driver-row">
+                    <span>Front Door</span>
+                    <span><i class="fa-solid fa-steering-wheel me-1"></i>Driver</span>
+                  </div>
+                  {% for row in seat_rows %}
+                    <div class="seat-row">
+                      {% for seat in row[:2] %}
+                        {% set is_booked = seat in booked_seats %}
+                        <button type="button" class="seat-btn {% if is_booked %}booked{% endif %}" data-seat="{{ seat }}" {% if is_booked %}disabled title="Seat {{ seat }} (Booked)"{% else %}title="Seat {{ seat }} (Available)"{% endif %}>
+                          {{ seat }}
+                        </button>
+                      {% endfor %}
+                      <div></div>
+                      {% for seat in row[2:] %}
+                        {% set is_booked = seat in booked_seats %}
+                        <button type="button" class="seat-btn {% if is_booked %}booked{% endif %}" data-seat="{{ seat }}" {% if is_booked %}disabled title="Seat {{ seat }} (Booked)"{% else %}title="Seat {{ seat }} (Available)"{% endif %}>
+                          {{ seat }}
+                        </button>
+                      {% endfor %}
+                    </div>
+                  {% endfor %}
+                </div>
+
+                <div id="seat-warning" class="alert alert-warning small mt-3 mb-0 py-2 d-none"></div>
+              </div>
+
+            {% elif category == 'flight' %}
+              <div class="row g-3 mb-4" id="dynamic-price-calc" data-category="flight" data-unit-price="{{ item.base_price }}">
+                <div class="col-sm-6">
+                  <label for="booking-travel-date" class="form-label">Travel Date</label>
+                  <input type="date" class="form-control" id="booking-travel-date" name="travel_date" value="{{ travel_date }}" min="{{ today_iso }}" required>
+                </div>
+                <div class="col-sm-6">
+                  <label for="booking-passengers" class="form-label">Passengers ({{ item.seats_available }} available)</label>
+                  <select class="form-select" id="booking-passengers" name="passengers">
+                    {% for n in range(1, 7) %}
+                      <option value="{{ n }}" {% if passengers == n %}selected{% endif %}>{{ n }} Passenger{% if n > 1 %}s{% endif %}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+
+            {% elif category == 'train' %}
+              <div class="row g-3 mb-4" id="dynamic-price-calc" data-category="train" data-unit-price="{{ item.classes[selected_class].price if selected_class in item.classes else item.base_price }}">
+                <div class="col-sm-4">
+                  <label for="booking-travel-date" class="form-label">Journey Date</label>
+                  <input type="date" class="form-control" id="booking-travel-date" name="travel_date" value="{{ travel_date }}" min="{{ today_iso }}" required>
+                </div>
+                <div class="col-sm-5">
+                  <label for="booking-train-class" class="form-label">Select Class</label>
+                  <select class="form-select" id="booking-train-class" name="travel_class" required>
+                    {% for code, info in item.classes.items() %}
+                      <option value="{{ code }}" data-price="{{ info.price }}" {% if selected_class == code %}selected{% endif %}>
+                        {{ info.label }} – {{ info.price | inr }} ({{ info.available }} avl)
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="col-sm-3">
+                  <label for="booking-passengers" class="form-label">Passengers</label>
+                  <select class="form-select" id="booking-passengers" name="passengers">
+                    {% for n in range(1, 7) %}
+                      <option value="{{ n }}" {% if passengers == n %}selected{% endif %}>{{ n }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+
+            {% elif category == 'hotel' %}
+              <div class="row g-3 mb-4" id="dynamic-price-calc" data-category="hotel" data-unit-price="{{ item.price_per_night }}">
+                <div class="col-sm-3">
+                  <label for="booking-check-in" class="form-label">Check-in</label>
+                  <input type="date" class="form-control" id="booking-check-in" name="check_in" data-role="check-in" value="{{ check_in }}" min="{{ today_iso }}" required>
+                </div>
+                <div class="col-sm-3">
+                  <label for="booking-check-out" class="form-label">Check-out</label>
+                  <input type="date" class="form-control" id="booking-check-out" name="check_out" data-role="check-out" value="{{ check_out }}" min="{{ tomorrow_iso }}" required>
+                </div>
+                <div class="col-sm-3">
+                  <label for="booking-rooms" class="form-label">Rooms ({{ item.rooms_available }} left)</label>
+                  <select class="form-select" id="booking-rooms" name="rooms">
+                    {% for n in range(1, 6) %}
+                      <option value="{{ n }}" {% if rooms == n %}selected{% endif %}>{{ n }} Room{% if n > 1 %}s{% endif %}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="col-sm-3">
+                  <label for="booking-guests" class="form-label">Guests</label>
+                  <select class="form-select" id="booking-guests" name="passengers">
+                    {% for n in range(1, 9) %}
+                      <option value="{{ n }}" {% if passengers == n %}selected{% endif %}>{{ n }} Guest{% if n > 1 %}s{% endif %}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+            {% endif %}
+
+            <!-- Passenger / Guest Details -->
+            <h5 class="fw-bold mb-3 pt-2 border-top">
+              {% if category == 'hotel' %}Guest Contact Details{% else %}Primary Passenger Details{% endif %}
+            </h5>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="passenger_name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="passenger_name" name="passenger_name"
+                       value="{{ form_values.get('passenger_name', current_user.name if current_user else '') }}" required>
+              </div>
+              <div class="col-md-6">
+                <label for="contact_phone" class="form-label">Phone Number (10 digits)</label>
+                <input type="tel" class="form-control" id="contact_phone" name="contact_phone"
+                       value="{{ form_values.get('contact_phone', current_user.phone if current_user else '') }}" maxlength="13" required>
+              </div>
+              <div class="col-12">
+                <label for="contact_email" class="form-label">Contact Email</label>
+                <input type="email" class="form-control" id="contact_email" name="contact_email"
+                       value="{{ form_values.get('contact_email', current_user.email if current_user else '') }}" required>
+              </div>
+              <div class="col-12">
+                <label for="special_note" class="form-label">Special Request (Optional)</label>
+                <input type="text" class="form-control" id="special_note" name="special_note"
+                       value="{{ form_values.get('special_note', '') }}" maxlength="200"
+                       placeholder="e.g. Window seat, early check-in, vegetarian meal">
+              </div>
+            </div>
+
+            <div class="demo-ribbon mb-4">
+              <i class="fa-solid fa-shield-halved me-1"></i>
+              <strong>No Payment Required:</strong> Clicking confirm creates a demonstration booking in {{ storage_mode | upper }} mode and calculates the total fare securely on the server.
+            </div>
+
+            <button type="submit" class="btn btn-cat-{{ category }} w-100 py-3 fs-6">
+              <i class="fa-solid fa-circle-check me-2"></i> Confirm Demo Booking
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Live Fare Summary -->
+      <div class="col-lg-4">
+        <div class="tg-card p-4 booking-summary-sticky">
+          <h5 class="fw-bold mb-3 pb-2 border-bottom">Fare Summary</h5>
+
+          <div class="d-flex justify-content-between small mb-2">
+            <span class="text-muted">Category</span>
+            <span class="fw-semibold text-capitalize">{{ category }}</span>
+          </div>
+
+          {% if category == 'bus' %}
+            <div class="d-flex justify-content-between small mb-2">
+              <span class="text-muted">Selected Seats</span>
+              <span class="fw-bold text-danger" id="summary-selected-seats">None selected</span>
+            </div>
+            <div class="d-flex justify-content-between small mb-2">
+              <span class="text-muted">Seat Count</span>
+              <span class="fw-semibold" id="summary-seat-count">0</span>
+            </div>
+            <div class="d-flex justify-content-between small mb-2">
+              <span class="text-muted">Fare per Seat</span>
+              <span class="fw-semibold">{{ item.base_price | inr }}</span>
+            </div>
+          {% else %}
+            <div class="d-flex justify-content-between small mb-2">
+              <span class="text-muted">Unit Fare</span>
+              <span class="fw-semibold" id="summary-unit-price">
+                {% if category == 'hotel' %}
+                  {{ item.price_per_night | inr }} / night
+                {% elif category == 'train' and selected_class in item.classes %}
+                  {{ item.classes[selected_class].price | inr }}
+                {% else %}
+                  {{ item.base_price | inr }}
+                {% endif %}
+              </span>
+            </div>
+            <div class="d-flex justify-content-between small mb-2">
+              <span class="text-muted">Quantity</span>
+              <span class="fw-semibold" id="summary-qty-label">—</span>
+            </div>
+          {% endif %}
+
+          <div class="d-flex justify-content-between small mb-3">
+            <span class="text-muted">Demo Convenience Fee</span>
+            <span class="text-success fw-semibold">₹0 (Free)</span>
+          </div>
+
+          <hr>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold">Total Demo Amount</span>
+            <span class="price-figure" id="summary-total-amount">
+              {% if category == 'bus' %}₹0{% elif category == 'hotel' %}{{ item.price_per_night | inr }}{% else %}{{ item.base_price | inr }}{% endif %}
+            </span>
+          </div>
+
+          <div class="small text-muted bg-light rounded-3 p-3">
+            <i class="fa-solid fa-bell text-warning me-1"></i>
+            {% if storage_mode == 'aws' %}
+              Booking confirmation will be published to <strong>Amazon SNS</strong>.
+            {% else %}
+              In local mode, a simulated notification will be written to <code>data/notifications.log</code>.
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

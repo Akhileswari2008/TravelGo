@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Train Booking – {{ app_name }}{% endblock %}
+
+{% block content %}
+<!-- Green-themed Train Hero Banner -->
+<section class="category-hero theme-train">
+  <div class="container position-relative" style="z-index: 2;">
+    <span class="badge bg-white text-success fw-bold px-3 py-2 rounded-pill mb-2">
+      <i class="fa-solid fa-train me-1"></i> Train Booking
+    </span>
+    <h1 class="display-6 mb-2">Scenic & Express Rail Journeys</h1>
+    <p class="mb-0 text-white-50">Browse Rajdhani, Shatabdi, Vande Bharat, and Superfast expresses with class-wise fares.</p>
+  </div>
+</section>
+
+<!-- Search Bar -->
+<div class="container">
+  <div class="category-search-bar mb-4">
+    <datalist id="trainCities">
+      {% for city in cities %}
+        <option value="{{ city }}"></option>
+      {% endfor %}
+    </datalist>
+
+    <form action="{{ url_for('trains') }}" method="GET" class="row g-2 g-md-3 align-items-end">
+      <div class="col-md-3">
+        <label for="trn-origin" class="form-label">Source Station</label>
+        <input type="text" id="trn-origin" name="origin" list="trainCities" class="form-control" value="{{ search.origin }}" placeholder="e.g. Delhi">
+      </div>
+      <div class="col-auto d-none d-md-flex pb-1">
+        <button type="button" class="swap-btn" data-swap-from="#trn-origin" data-swap-to="#trn-dest" title="Swap stations">
+          <i class="fa-solid fa-right-left text-success"></i>
+        </button>
+      </div>
+      <div class="col-md-3">
+        <label for="trn-dest" class="form-label">Destination Station</label>
+        <input type="text" id="trn-dest" name="destination" list="trainCities" class="form-control" value="{{ search.destination }}" placeholder="e.g. Mumbai">
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="trn-date" class="form-label">Journey Date</label>
+        <input type="date" id="trn-date" name="travel_date" class="form-control" value="{{ search.travel_date }}" min="{{ today_iso }}">
+      </div>
+      <div class="col-6 col-md-2 col-lg-2">
+        <label for="trn-class" class="form-label">Travel Class</label>
+        <select id="trn-class" name="travel_class" class="form-select">
+          <option value="">All Classes</option>
+          {% for code, label in class_options %}
+            <option value="{{ code }}" {% if search.travel_class == code %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md">
+        <button type="submit" class="btn btn-cat-train w-100 py-2">
+          <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Results Header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h5 class="fw-bold mb-0">
+      <span class="text-success">{{ trains | length }}</span> Train{% if trains | length != 1 %}s{% endif %} Available
+      {% if search.origin or search.destination %}
+        <span class="text-muted fw-normal fs-6">
+          ({{ search.origin or 'Any' }} &rarr; {{ search.destination or 'Any' }})
+        </span>
+      {% endif %}
+    </h5>
+    <div class="small text-muted">
+      Journey Date: <strong>{{ search.travel_date }}</strong>
+      {% if searched %}
+        · <a href="{{ url_for('trains') }}" class="text-success fw-semibold">Clear filters</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Train Cards -->
+  {% if trains %}
+    <div class="d-flex flex-column gap-3">
+      {% for trn in trains %}
+        <div class="trip-card train">
+          <div class="row align-items-center g-3 mb-3">
+            <div class="col-lg-4">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="cat-badge train">#{{ trn.train_number }}</span>
+                <span class="badge bg-warning-subtle text-dark fw-semibold">
+                  <i class="fa-solid fa-star text-warning"></i> {{ trn.rating }}
+                </span>
+              </div>
+              <h5 class="fw-bold mb-0">{{ trn.service_name }}</h5>
+              <div class="small text-muted">{{ trn.operator }} · {{ trn.trip_id }}</div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="route-timeline">
+                <div>
+                  <div class="route-time">{{ trn.departure_time }}</div>
+                  <div class="route-city">{{ trn.origin }}</div>
+                </div>
+                <div class="route-line">
+                  <span class="route-duration"><i class="fa-solid fa-clock me-1"></i>{{ trn.duration }}</span>
+                </div>
+                <div class="text-end">
+                  <div class="route-time">{{ trn.arrival_time }}</div>
+                  <div class="route-city">{{ trn.destination }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 text-lg-end">
+              <div class="small text-muted">Starting from</div>
+              <div class="price-figure text-success">{{ trn.base_price | inr }}</div>
+            </div>
+          </div>
+
+          <!-- Class Selection Pills -->
+          <div class="border-top pt-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex flex-wrap gap-2">
+              {% for code, info in trn.classes.items() %}
+                <a href="{{ url_for('book_item', category='train', item_id=trn.trip_id, travel_date=search.travel_date, travel_class=code) }}"
+                   class="train-class-card {% if search.travel_class == code %}border-success border-2{% endif %}">
+                  <div class="d-flex justify-content-between align-items-center gap-3">
+                    <span class="fw-bold">{{ code }}</span>
+                    <span class="fw-bold text-success">{{ info.price | inr }}</span>
+                  </div>
+                  <div class="small {% if info.available > 0 %}text-success{% else %}text-danger{% endif %}">
+                    {% if info.available > 0 %}AVL {{ info.available }}{% else %}Waitlist{% endif %}
+                  </div>
+                </a>
+              {% endfor %}
+            </div>
+            <a href="{{ url_for('book_item', category='train', item_id=trn.trip_id, travel_date=search.travel_date, travel_class=search.travel_class or '') }}"
+               class="btn btn-cat-train px-4 py-2">
+              <i class="fa-solid fa-ticket me-1"></i> Book Train
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="tg-card p-5 text-center">
+      <i class="fa-solid fa-train fa-2x text-success opacity-50 mb-3"></i>
+      <h5 class="fw-bold">No trains matched your search</h5>
+      <p class="text-muted small mb-3">Try clearing your filters or searching Delhi &rarr; Mumbai, Mumbai &rarr; Pune, or Delhi &rarr; Jaipur.</p>
+      <a href="{{ url_for('trains') }}" class="btn btn-cat-train px-4">Show All Trains</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

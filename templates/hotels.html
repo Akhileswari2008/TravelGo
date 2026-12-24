@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Hotel Booking – {{ app_name }}{% endblock %}
+
+{% block content %}
+<!-- Purple-themed Hotel Hero Banner -->
+<section class="category-hero theme-hotel">
+  <div class="container position-relative" style="z-index: 2;">
+    <span class="badge bg-white fw-bold px-3 py-2 rounded-pill mb-2" style="color: #7c3aed;">
+      <i class="fa-solid fa-hotel me-1"></i> Hotel Booking
+    </span>
+    <h1 class="display-6 mb-2">Handpicked Stays for Every Budget</h1>
+    <p class="mb-0 text-white-50">Filter luxury resorts and budget inns, compare prices per night, and check live room availability.</p>
+  </div>
+</section>
+
+<!-- Search Bar -->
+<div class="container">
+  <div class="category-search-bar mb-4">
+    <datalist id="hotelCitiesList">
+      {% for city in cities %}
+        <option value="{{ city }}"></option>
+      {% endfor %}
+    </datalist>
+
+    <form action="{{ url_for('hotels') }}" method="GET" class="row g-2 g-md-3 align-items-end">
+      <div class="col-md-3">
+        <label for="htl-city" class="form-label">Destination</label>
+        <input type="text" id="htl-city" name="city" list="hotelCitiesList" class="form-control" value="{{ search.city }}" placeholder="e.g. Goa, Jaipur">
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="htl-in" class="form-label">Check-in</label>
+        <input type="date" id="htl-in" name="check_in" data-role="check-in" class="form-control" value="{{ search.check_in }}" min="{{ today_iso }}">
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="htl-out" class="form-label">Check-out</label>
+        <input type="date" id="htl-out" name="check_out" data-role="check-out" class="form-control" value="{{ search.check_out }}" min="{{ tomorrow_iso }}">
+      </div>
+      <div class="col-6 col-md-1">
+        <label for="htl-guests" class="form-label">Guests</label>
+        <select id="htl-guests" name="guests" class="form-select">
+          {% for n in range(1, 9) %}
+            <option value="{{ n }}" {% if search.guests == n %}selected{% endif %}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="htl-sort" class="form-label">Sort By</label>
+        <select id="htl-sort" name="sort" class="form-select">
+          <option value="recommended" {% if search.sort == 'recommended' %}selected{% endif %}>Recommended</option>
+          <option value="price_asc" {% if search.sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+          <option value="price_desc" {% if search.sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+          <option value="rating" {% if search.sort == 'rating' %}selected{% endif %}>Highest Rated</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-cat-hotel w-100 py-2">
+          <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+        </button>
+      </div>
+
+      <!-- Luxury / Budget Filter Chips -->
+      <div class="col-12 d-flex flex-wrap align-items-center gap-2 pt-2 border-top mt-3">
+        <span class="small fw-bold text-muted me-1">Category:</span>
+        <a href="{{ url_for('hotels', city=search.city, check_in=search.check_in, check_out=search.check_out, guests=search.guests, sort=search.sort) }}"
+           class="btn btn-sm rounded-pill {% if not search.tier %}btn-cat-hotel{% else %}btn-outline-secondary{% endif %}">
+          All Hotels
+        </a>
+        <a href="{{ url_for('hotels', city=search.city, check_in=search.check_in, check_out=search.check_out, guests=search.guests, tier='Luxury', sort=search.sort) }}"
+           class="btn btn-sm rounded-pill {% if search.tier == 'Luxury' %}btn-cat-hotel{% else %}btn-outline-secondary{% endif %}">
+          <i class="fa-solid fa-crown me-1"></i> Luxury
+        </a>
+        <a href="{{ url_for('hotels', city=search.city, check_in=search.check_in, check_out=search.check_out, guests=search.guests, tier='Budget', sort=search.sort) }}"
+           class="btn btn-sm rounded-pill {% if search.tier == 'Budget' %}btn-cat-hotel{% else %}btn-outline-secondary{% endif %}">
+          <i class="fa-solid fa-wallet me-1"></i> Budget
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Results Header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h5 class="fw-bold mb-0">
+      <span style="color:#7c3aed;">{{ hotels | length }}</span> Hotel{% if hotels | length != 1 %}s{% endif %} Available
+      {% if search.city %}
+        <span class="text-muted fw-normal fs-6">in {{ search.city }}</span>
+      {% endif %}
+    </h5>
+    <div class="small text-muted">
+      Stay: <strong>{{ nights }} night{% if nights != 1 %}s{% endif %}</strong> · {{ search.guests }} guest{% if search.guests != 1 %}s{% endif %}
+      {% if searched %}
+        · <a href="{{ url_for('hotels') }}" class="fw-semibold" style="color:#7c3aed;">Clear filters</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Hotel Grid -->
+  {% if hotels %}
+    <div class="row g-4">
+      {% for htl in hotels %}
+        <div class="col-md-6 col-lg-4">
+          <div class="tg-card tg-card-hover h-100 d-flex flex-column">
+            <div class="position-relative">
+              <img src="{{ url_for('static', filename=htl.image) }}" alt="{{ htl.name }}" class="hotel-card-img">
+              <span class="tier-pill {{ htl.tier | lower }} position-absolute top-0 start-0 m-3 shadow-sm">
+                {{ htl.tier }}
+              </span>
+              <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-3 px-2 py-1">
+                <i class="fa-solid fa-star text-warning me-1"></i>{{ htl.rating }}
+              </span>
+            </div>
+
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h5 class="fw-bold mb-1">{{ htl.name }}</h5>
+              <div class="small text-muted mb-2">
+                <i class="fa-solid fa-location-dot me-1" style="color:#7c3aed;"></i>{{ htl.location }}, {{ htl.city }}
+              </div>
+              <p class="small text-muted flex-grow-1 mb-2">{{ htl.description }}</p>
+
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                {% for am in htl.amenities[:4] %}
+                  <span class="amenity-chip">{{ am }}</span>
+                {% endfor %}
+              </div>
+
+              <div class="border-top pt-3 d-flex justify-content-between align-items-end gap-2">
+                <div>
+                  <div class="price-figure" style="font-size: 1.35rem;">{{ htl.price_per_night | inr }}</div>
+                  <div class="small text-muted">
+                    per night ·
+                    <strong class="{% if htl.rooms_available <= 3 %}text-danger{% else %}text-success{% endif %}">
+                      {{ htl.rooms_available }} rooms left
+                    </strong>
+                  </div>
+                </div>
+                <a href="{{ url_for('book_item', category='hotel', item_id=htl.hotel_id, check_in=search.check_in, check_out=search.check_out, guests=search.guests) }}"
+                   class="btn btn-cat-hotel px-3 py-2 {% if htl.rooms_available == 0 %}disabled{% endif %}">
+                  Book Now
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="tg-card p-5 text-center">
+      <i class="fa-solid fa-hotel fa-2x opacity-50 mb-3" style="color:#7c3aed;"></i>
+      <h5 class="fw-bold">No hotels matched your search</h5>
+      <p class="text-muted small mb-3">Try clearing your city or luxury/budget filter to view all demo stays.</p>
+      <a href="{{ url_for('hotels') }}" class="btn btn-cat-hotel px-4">Show All Hotels</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Flight Booking – {{ app_name }}{% endblock %}
+
+{% block content %}
+<!-- Blue-themed Flight Hero Banner -->
+<section class="category-hero theme-flight">
+  <div class="container position-relative" style="z-index: 2;">
+    <span class="badge bg-white text-primary fw-bold px-3 py-2 rounded-pill mb-2">
+      <i class="fa-solid fa-plane me-1"></i> Flight Booking
+    </span>
+    <h1 class="display-6 mb-2">Fast, Reliable Domestic Flights</h1>
+    <p class="mb-0 text-white-50">Compare airlines, filter non-stop routes, and review baggage allowance before booking.</p>
+  </div>
+</section>
+
+<!-- Search Bar -->
+<div class="container">
+  <div class="category-search-bar mb-4">
+    <datalist id="flightCities">
+      {% for city in cities %}
+        <option value="{{ city }}"></option>
+      {% endfor %}
+    </datalist>
+
+    <form action="{{ url_for('flights') }}" method="GET" class="row g-2 g-md-3 align-items-end">
+      <div class="col-md-3">
+        <label for="flt-origin" class="form-label">Departure City</label>
+        <input type="text" id="flt-origin" name="origin" list="flightCities" class="form-control" value="{{ search.origin }}" placeholder="e.g. Delhi">
+      </div>
+      <div class="col-auto d-none d-md-flex pb-1">
+        <button type="button" class="swap-btn" data-swap-from="#flt-origin" data-swap-to="#flt-dest" title="Swap cities">
+          <i class="fa-solid fa-right-left text-primary"></i>
+        </button>
+      </div>
+      <div class="col-md-3">
+        <label for="flt-dest" class="form-label">Arrival City</label>
+        <input type="text" id="flt-dest" name="destination" list="flightCities" class="form-control" value="{{ search.destination }}" placeholder="e.g. Mumbai">
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="flt-date" class="form-label">Travel Date</label>
+        <input type="date" id="flt-date" name="travel_date" class="form-control" value="{{ search.travel_date }}" min="{{ today_iso }}">
+      </div>
+      <div class="col-6 col-md-1">
+        <label for="flt-pax" class="form-label">Pax</label>
+        <select id="flt-pax" name="passengers" class="form-select">
+          {% for n in range(1, 7) %}
+            <option value="{{ n }}" {% if search.passengers == n %}selected{% endif %}>{{ n }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md">
+        <button type="submit" class="btn btn-cat-flight w-100 py-2">
+          <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+        </button>
+      </div>
+
+      <!-- Stop Filters -->
+      <div class="col-12 d-flex flex-wrap align-items-center gap-2 pt-2 border-top mt-3">
+        <span class="small fw-bold text-muted me-1">Stops:</span>
+        <a href="{{ url_for('flights', origin=search.origin, destination=search.destination, travel_date=search.travel_date, passengers=search.passengers) }}"
+           class="btn btn-sm rounded-pill {% if not search.stops %}btn-cat-flight{% else %}btn-outline-secondary{% endif %}">
+          All Flights
+        </a>
+        <a href="{{ url_for('flights', origin=search.origin, destination=search.destination, travel_date=search.travel_date, passengers=search.passengers, stops='non-stop') }}"
+           class="btn btn-sm rounded-pill {% if search.stops == 'non-stop' %}btn-cat-flight{% else %}btn-outline-secondary{% endif %}">
+          Non-stop
+        </a>
+        <a href="{{ url_for('flights', origin=search.origin, destination=search.destination, travel_date=search.travel_date, passengers=search.passengers, stops='1-stop') }}"
+           class="btn btn-sm rounded-pill {% if search.stops == '1-stop' %}btn-cat-flight{% else %}btn-outline-secondary{% endif %}">
+          1 Stop
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Results Header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h5 class="fw-bold mb-0">
+      <span class="text-primary">{{ flights | length }}</span> Flight{% if flights | length != 1 %}s{% endif %} Available
+      {% if search.origin or search.destination %}
+        <span class="text-muted fw-normal fs-6">
+          ({{ search.origin or 'Any' }} &rarr; {{ search.destination or 'Any' }})
+        </span>
+      {% endif %}
+    </h5>
+    <div class="small text-muted">
+      Travel Date: <strong>{{ search.travel_date }}</strong> · {{ search.passengers }} Pax
+      {% if searched %}
+        · <a href="{{ url_for('flights') }}" class="text-primary fw-semibold">Clear filters</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Flight Cards -->
+  {% if flights %}
+    <div class="d-flex flex-column gap-3">
+      {% for flt in flights %}
+        <div class="trip-card flight">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-3">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="cat-badge flight"><i class="fa-solid fa-plane-departure"></i> {{ flt.cabin_class }}</span>
+                <span class="badge bg-warning-subtle text-dark fw-semibold">
+                  <i class="fa-solid fa-star text-warning"></i> {{ flt.rating }}
+                </span>
+              </div>
+              <h5 class="fw-bold mb-0">{{ flt.operator }}</h5>
+              <div class="small text-muted">Flight {{ flt.service_name }} · {{ flt.trip_id }}</div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="route-timeline">
+                <div>
+                  <div class="route-time">{{ flt.departure_time }}</div>
+                  <div class="route-city">{{ flt.origin }}</div>
+                </div>
+                <div class="route-line">
+                  <span class="route-duration">{{ flt.duration }} · {{ flt.stops }}</span>
+                </div>
+                <div class="text-end">
+                  <div class="route-time">{{ flt.arrival_time }}</div>
+                  <div class="route-city">{{ flt.destination }}</div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <span class="amenity-chip"><i class="fa-solid fa-suitcase-rolling"></i> {{ flt.baggage }}</span>
+              </div>
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+              <div class="price-figure">{{ flt.base_price | inr }}</div>
+              <div class="small text-muted mb-2">
+                per passenger ·
+                <strong class="{% if flt.seats_available <= 5 %}text-danger{% else %}text-success{% endif %}">
+                  {{ flt.seats_available }} seats left
+                </strong>
+              </div>
+              <a href="{{ url_for('book_item', category='flight', item_id=flt.trip_id, travel_date=search.travel_date, passengers=search.passengers) }}"
+                 class="btn btn-cat-flight px-4 py-2 {% if flt.seats_available == 0 %}disabled{% endif %}">
+                <i class="fa-solid fa-plane me-1"></i> Book Flight
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="tg-card p-5 text-center">
+      <i class="fa-solid fa-plane fa-2x text-primary opacity-50 mb-3"></i>
+      <h5 class="fw-bold">No flights matched your search</h5>
+      <p class="text-muted small mb-3">Try clearing your filters or searching Delhi &rarr; Mumbai, Mumbai &rarr; Bengaluru, or Delhi &rarr; Goa.</p>
+      <a href="{{ url_for('flights') }}" class="btn btn-cat-flight px-4">Show All Flights</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

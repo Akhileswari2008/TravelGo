@@ -1,0 +1,1016 @@
+/* ==========================================================================
+   TravelGo - Cloud-Based Travel Booking Platform
+   Team Name: Pathbreakers
+   Theme: Clean White & Blue with distinct category palettes
+     - Buses:   Red    (#dc2626)
+     - Flights: Blue   (#2563eb)
+     - Trains:  Green  (#16a34a)
+     - Hotels:  Purple (#7c3aed)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --tg-primary: #1d6feb;
+  --tg-primary-dark: #1454ba;
+  --tg-primary-soft: #eef4ff;
+  --tg-navy: #0f2544;
+  --tg-ink: #1e293b;
+  --tg-muted: #64748b;
+  --tg-surface: #f4f7fb;
+  --tg-white: #ffffff;
+  --tg-border: #e2e8f0;
+
+  /* Category Palettes */
+  --bus-color: #dc2626;
+  --bus-dark: #b91c1c;
+  --bus-soft: #fef2f2;
+  --bus-border: #fecaca;
+
+  --flight-color: #2563eb;
+  --flight-dark: #1d4ed8;
+  --flight-soft: #eff6ff;
+  --flight-border: #bfdbfe;
+
+  --train-color: #16a34a;
+  --train-dark: #15803d;
+  --train-soft: #f0fdf4;
+  --train-border: #bbf7d0;
+
+  --hotel-color: #7c3aed;
+  --hotel-dark: #6d28d9;
+  --hotel-soft: #f5f3ff;
+  --hotel-border: #ddd6fe;
+
+  /* Shadows & Radii */
+  --tg-radius: 16px;
+  --tg-radius-sm: 10px;
+  --tg-shadow-sm: 0 2px 10px rgba(15, 37, 68, 0.05);
+  --tg-shadow-md: 0 10px 28px rgba(15, 37, 68, 0.08);
+  --tg-shadow-lg: 0 20px 50px rgba(15, 37, 68, 0.14);
+  --tg-transition: all 0.22s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--tg-surface);
+  color: var(--tg-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  color: var(--tg-navy);
+  letter-spacing: -0.02em;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Navigation Bar
+   ========================================================================== */
+
+.tg-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--tg-border);
+  box-shadow: 0 2px 12px rgba(15, 37, 68, 0.04);
+  padding: 0.7rem 0;
+  z-index: 1030;
+}
+
+.tg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--tg-navy);
+}
+
+.tg-brand:hover {
+  color: var(--tg-primary);
+}
+
+.tg-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--tg-primary) 0%, #0ea5e9 100%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(29, 111, 235, 0.3);
+}
+
+.tg-brand span.accent {
+  color: var(--tg-primary);
+}
+
+.tg-nav-link {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--tg-ink) !important;
+  padding: 0.5rem 0.85rem !important;
+  border-radius: 999px;
+  transition: var(--tg-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.tg-nav-link:hover {
+  background-color: var(--tg-primary-soft);
+  color: var(--tg-primary) !important;
+}
+
+.tg-nav-link.active {
+  background-color: var(--tg-primary-soft);
+  color: var(--tg-primary) !important;
+}
+
+.tg-nav-link.nav-bus.active,
+.tg-nav-link.nav-bus:hover {
+  background-color: var(--bus-soft);
+  color: var(--bus-color) !important;
+}
+
+.tg-nav-link.nav-flight.active,
+.tg-nav-link.nav-flight:hover {
+  background-color: var(--flight-soft);
+  color: var(--flight-color) !important;
+}
+
+.tg-nav-link.nav-train.active,
+.tg-nav-link.nav-train:hover {
+  background-color: var(--train-soft);
+  color: var(--train-color) !important;
+}
+
+.tg-nav-link.nav-hotel.active,
+.tg-nav-link.nav-hotel:hover {
+  background-color: var(--hotel-soft);
+  color: var(--hotel-color) !important;
+}
+
+.mode-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.mode-pill.local {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.mode-pill.aws {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn-tg-primary {
+  background: linear-gradient(135deg, var(--tg-primary) 0%, #2563eb 100%);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.58rem 1.25rem;
+  transition: var(--tg-transition);
+  box-shadow: 0 4px 14px rgba(29, 111, 235, 0.25);
+}
+
+.btn-tg-primary:hover,
+.btn-tg-primary:focus {
+  background: linear-gradient(135deg, var(--tg-primary-dark) 0%, #1d4ed8 100%);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(29, 111, 235, 0.35);
+}
+
+.btn-cat-bus {
+  background-color: var(--bus-color);
+  border-color: var(--bus-color);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: var(--tg-transition);
+}
+.btn-cat-bus:hover {
+  background-color: var(--bus-dark);
+  border-color: var(--bus-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-cat-flight {
+  background-color: var(--flight-color);
+  border-color: var(--flight-color);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: var(--tg-transition);
+}
+.btn-cat-flight:hover {
+  background-color: var(--flight-dark);
+  border-color: var(--flight-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-cat-train {
+  background-color: var(--train-color);
+  border-color: var(--train-color);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: var(--tg-transition);
+}
+.btn-cat-train:hover {
+  background-color: var(--train-dark);
+  border-color: var(--train-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-cat-hotel {
+  background-color: var(--hotel-color);
+  border-color: var(--hotel-color);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: var(--tg-transition);
+}
+.btn-cat-hotel:hover {
+  background-color: var(--hotel-dark);
+  border-color: var(--hotel-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Hero Section (Homepage)
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  padding: 4.5rem 0 5.5rem;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(10, 28, 56, 0.86) 0%,
+    rgba(15, 37, 68, 0.72) 55%,
+    rgba(29, 111, 235, 0.48) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  color: #fff;
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.08rem;
+  max-width: 650px;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+
+/* Search Widget */
+.search-widget-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.35rem;
+  box-shadow: var(--tg-shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.search-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--tg-border);
+  padding-bottom: 0.85rem;
+}
+
+.search-tab-btn {
+  border: 1px solid var(--tg-border);
+  background: #fff;
+  color: var(--tg-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: var(--tg-transition);
+}
+
+.search-tab-btn:hover {
+  transform: translateY(-1px);
+}
+
+.search-tab-btn[data-tab="bus"].active {
+  background: var(--bus-color);
+  border-color: var(--bus-color);
+  color: #fff;
+}
+.search-tab-btn[data-tab="flight"].active {
+  background: var(--flight-color);
+  border-color: var(--flight-color);
+  color: #fff;
+}
+.search-tab-btn[data-tab="train"].active {
+  background: var(--train-color);
+  border-color: var(--train-color);
+  color: #fff;
+}
+.search-tab-btn[data-tab="hotel"].active {
+  background: var(--hotel-color);
+  border-color: var(--hotel-color);
+  color: #fff;
+}
+
+.search-pane {
+  display: none;
+}
+.search-pane.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Category Banner Headers (Buses / Flights / Trains / Hotels)
+   ========================================================================== */
+
+.category-hero {
+  color: #fff;
+  padding: 2.8rem 0 3.2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.category-hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.category-hero h1 {
+  color: #fff;
+  font-weight: 800;
+}
+
+.category-hero.theme-bus {
+  background: linear-gradient(125deg, #991b1b 0%, #dc2626 60%, #ef4444 100%);
+}
+.category-hero.theme-flight {
+  background: linear-gradient(125deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+}
+.category-hero.theme-train {
+  background: linear-gradient(125deg, #14532d 0%, #16a34a 60%, #22c55e 100%);
+}
+.category-hero.theme-hotel {
+  background: linear-gradient(125deg, #4c1d95 0%, #7c3aed 60%, #8b5cf6 100%);
+}
+
+.category-search-bar {
+  margin-top: -1.8rem;
+  position: relative;
+  z-index: 5;
+  background: #fff;
+  border-radius: var(--tg-radius);
+  padding: 1.25rem;
+  box-shadow: var(--tg-shadow-md);
+  border: 1px solid var(--tg-border);
+}
+
+/* ==========================================================================
+   Cards, Hover Effects & Category Badges
+   ========================================================================== */
+
+.tg-card {
+  background: #fff;
+  border: 1px solid var(--tg-border);
+  border-radius: var(--tg-radius);
+  box-shadow: var(--tg-shadow-sm);
+  transition: var(--tg-transition);
+}
+
+.tg-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--tg-shadow-md);
+  border-color: #cbd5e1;
+}
+
+.category-card {
+  background: #fff;
+  border-radius: var(--tg-radius);
+  padding: 1.65rem;
+  border: 1px solid var(--tg-border);
+  border-top: 4px solid var(--tg-primary);
+  box-shadow: var(--tg-shadow-sm);
+  transition: var(--tg-transition);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--tg-ink);
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--tg-shadow-md);
+  color: var(--tg-ink);
+}
+
+.category-card.cat-bus { border-top-color: var(--bus-color); }
+.category-card.cat-flight { border-top-color: var(--flight-color); }
+.category-card.cat-train { border-top-color: var(--train-color); }
+.category-card.cat-hotel { border-top-color: var(--hotel-color); }
+
+.cat-icon-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.cat-icon-box.bus { background: var(--bus-soft); color: var(--bus-color); }
+.cat-icon-box.flight { background: var(--flight-soft); color: var(--flight-color); }
+.cat-icon-box.train { background: var(--train-soft); color: var(--train-color); }
+.cat-icon-box.hotel { background: var(--hotel-soft); color: var(--hotel-color); }
+
+.cat-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  letter-spacing: 0.02em;
+}
+
+.cat-badge.bus { background: var(--bus-soft); color: var(--bus-color); border: 1px solid var(--bus-border); }
+.cat-badge.flight { background: var(--flight-soft); color: var(--flight-color); border: 1px solid var(--flight-border); }
+.cat-badge.train { background: var(--train-soft); color: var(--train-color); border: 1px solid var(--train-border); }
+.cat-badge.hotel { background: var(--hotel-soft); color: var(--hotel-color); border: 1px solid var(--hotel-border); }
+
+/* Listing Cards */
+.trip-card {
+  background: #fff;
+  border-radius: var(--tg-radius);
+  border: 1px solid var(--tg-border);
+  border-left: 5px solid var(--tg-primary);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--tg-shadow-sm);
+  transition: var(--tg-transition);
+}
+
+.trip-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--tg-shadow-md);
+}
+
+.trip-card.bus { border-left-color: var(--bus-color); }
+.trip-card.flight { border-left-color: var(--flight-color); }
+.trip-card.train { border-left-color: var(--train-color); }
+.trip-card.hotel { border-left-color: var(--hotel-color); }
+
+.route-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.route-time {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--tg-navy);
+  line-height: 1.1;
+}
+
+.route-city {
+  font-size: 0.82rem;
+  color: var(--tg-muted);
+  font-weight: 500;
+}
+
+.route-line {
+  flex: 1;
+  min-width: 75px;
+  text-align: center;
+  position: relative;
+}
+
+.route-line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed #cbd5e1;
+  z-index: 0;
+}
+
+.route-duration {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tg-muted);
+}
+
+.price-figure {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--tg-navy);
+  line-height: 1.1;
+}
+
+.amenity-chip {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Destination Cards */
+.destination-card {
+  background: #fff;
+  border-radius: var(--tg-radius);
+  overflow: hidden;
+  border: 1px solid var(--tg-border);
+  box-shadow: var(--tg-shadow-sm);
+  transition: var(--tg-transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--tg-shadow-md);
+}
+
+.destination-img-wrap {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  background: #dbeafe;
+}
+
+.destination-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.destination-card:hover .destination-img-wrap img {
+  transform: scale(1.06);
+}
+
+.dest-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(15, 37, 68, 0.82);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+/* Hotel Cards */
+.hotel-card-img {
+  height: 215px;
+  object-fit: cover;
+  width: 100%;
+  border-top-left-radius: var(--tg-radius);
+  border-top-right-radius: var(--tg-radius);
+}
+
+.tier-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tier-pill.luxury {
+  background: #fef3c7;
+  color: #92400e;
+}
+.tier-pill.budget {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+/* Train Class Selector Pills */
+.train-class-card {
+  border: 1px solid var(--train-border);
+  background: var(--train-soft);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  transition: var(--tg-transition);
+  min-width: 145px;
+  display: inline-block;
+  color: var(--tg-navy);
+}
+.train-class-card:hover {
+  border-color: var(--train-color);
+  background: #dcfce7;
+  transform: translateY(-2px);
+  color: var(--tg-navy);
+}
+
+/* ==========================================================================
+   Bus Seat Selection Map
+   ========================================================================== */
+
+.bus-seat-map-wrapper {
+  background: #f8fafc;
+  border: 1px solid var(--tg-border);
+  border-radius: var(--tg-radius);
+  padding: 1.35rem;
+}
+
+.bus-cabin {
+  max-width: 340px;
+  margin: 0 auto;
+  background: #fff;
+  border: 2px solid #cbd5e1;
+  border-radius: 24px 24px 16px 16px;
+  padding: 1.2rem 1rem 1.3rem;
+}
+
+.driver-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed #e2e8f0;
+  padding-bottom: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--tg-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 24px 1fr 1fr;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+  align-items: center;
+}
+
+.seat-btn {
+  height: 40px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  color: var(--tg-navy);
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: var(--tg-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seat-btn:hover:not(:disabled) {
+  border-color: var(--bus-color);
+  background: var(--bus-soft);
+  color: var(--bus-color);
+  transform: scale(1.04);
+}
+
+.seat-btn.selected {
+  background: var(--bus-color);
+  border-color: var(--bus-dark);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+}
+
+.seat-btn.booked,
+.seat-btn:disabled {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.seat-legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-block;
+  border: 1.5px solid #cbd5e1;
+}
+.seat-legend-swatch.available { background: #fff; }
+.seat-legend-swatch.selected { background: var(--bus-color); border-color: var(--bus-dark); }
+.seat-legend-swatch.booked { background: #e2e8f0; }
+
+/* ==========================================================================
+   Forms & Auth Pages
+   ========================================================================== */
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--tg-navy);
+  margin-bottom: 0.32rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  border-color: #cbd5e1;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.94rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--tg-primary);
+  box-shadow: 0 0 0 0.2rem rgba(29, 111, 235, 0.14);
+}
+
+.swap-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--tg-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--tg-transition);
+}
+.swap-btn:hover {
+  background: var(--tg-primary-soft);
+  border-color: var(--tg-primary);
+  transform: rotate(180deg);
+}
+
+.auth-wrapper {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  padding: 2.5rem 0;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--tg-shadow-md);
+  border: 1px solid var(--tg-border);
+  overflow: hidden;
+}
+
+.auth-side-panel {
+  background: linear-gradient(145deg, #0f2544 0%, #1d6feb 100%);
+  color: #fff;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   Dashboard & Status Badges
+   ========================================================================== */
+
+.stat-card {
+  background: #fff;
+  border-radius: var(--tg-radius);
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--tg-border);
+  box-shadow: var(--tg-shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+}
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.status-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.status-badge.confirmed {
+  background: #dcfce7;
+  color: #166534;
+}
+.status-badge.cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.booking-summary-sticky {
+  position: sticky;
+  top: 90px;
+}
+
+.confirmation-banner {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: #fff;
+  border-radius: var(--tg-radius) var(--tg-radius) 0 0;
+  padding: 2rem;
+  text-align: center;
+}
+
+.demo-ribbon {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.tg-footer {
+  background: var(--tg-navy);
+  color: rgba(255, 255, 255, 0.82);
+  padding: 3.2rem 0 1.6rem;
+  margin-top: 4rem;
+}
+
+.tg-footer h5,
+.tg-footer h6 {
+  color: #fff;
+  font-weight: 700;
+}
+
+.tg-footer a {
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.18s ease;
+}
+
+.tg-footer a:hover {
+  color: #60a5fa;
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   Responsive Tweaks & Print View
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    padding: 3rem 0 3.5rem;
+    min-height: auto;
+  }
+  .route-timeline {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .price-figure {
+    font-size: 1.3rem;
+  }
+  .booking-summary-sticky {
+    position: static;
+  }
+}
+
+@media print {
+  .tg-navbar,
+  .tg-footer,
+  .no-print,
+  .alert {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .tg-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
