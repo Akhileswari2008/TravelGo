@@ -1,0 +1,721 @@
+[
+  {
+    "trip_id": "BUS-101",
+    "category": "bus",
+    "operator": "IntrCity SmartBus",
+    "service_name": "Volvo Multi-Axle AC Sleeper",
+    "origin": "Delhi",
+    "destination": "Jaipur",
+    "departure_time": "06:30",
+    "arrival_time": "12:00",
+    "duration": "5h 30m",
+    "base_price": 799,
+    "bus_type": "AC Sleeper",
+    "amenities": [
+      "Wi-Fi",
+      "Charging Point",
+      "Water Bottle",
+      "GPS Tracking"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "A1",
+      "B2",
+      "C3",
+      "D4"
+    ],
+    "rating": 4.6
+  },
+  {
+    "trip_id": "BUS-102",
+    "category": "bus",
+    "operator": "Zingbus",
+    "service_name": "Bharat Benz AC Seater",
+    "origin": "Delhi",
+    "destination": "Jaipur",
+    "departure_time": "14:00",
+    "arrival_time": "19:15",
+    "duration": "5h 15m",
+    "base_price": 649,
+    "bus_type": "AC Semi-Sleeper",
+    "amenities": [
+      "Charging Point",
+      "Reading Light",
+      "Blanket"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "A2",
+      "A3",
+      "E1"
+    ],
+    "rating": 4.4
+  },
+  {
+    "trip_id": "BUS-103",
+    "category": "bus",
+    "operator": "Himachal Volvo Express",
+    "service_name": "Scania Luxury Hill Cruiser",
+    "origin": "Delhi",
+    "destination": "Manali",
+    "departure_time": "19:30",
+    "arrival_time": "08:30",
+    "duration": "13h 00m",
+    "base_price": 1350,
+    "bus_type": "AC Semi-Sleeper",
+    "amenities": [
+      "Blanket",
+      "Charging Point",
+      "Water Bottle",
+      "Recliner Seats"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "A1",
+      "A2",
+      "B1",
+      "C4",
+      "F2"
+    ],
+    "rating": 4.7
+  },
+  {
+    "trip_id": "BUS-104",
+    "category": "bus",
+    "operator": "Neeta Volvo",
+    "service_name": "Expressway AC Coach",
+    "origin": "Mumbai",
+    "destination": "Pune",
+    "departure_time": "07:00",
+    "arrival_time": "10:30",
+    "duration": "3h 30m",
+    "base_price": 499,
+    "bus_type": "AC Seater",
+    "amenities": [
+      "Charging Point",
+      "Wi-Fi",
+      "Live Tracking"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "B3",
+      "B4",
+      "D1"
+    ],
+    "rating": 4.5
+  },
+  {
+    "trip_id": "BUS-105",
+    "category": "bus",
+    "operator": "VRL Travels",
+    "service_name": "Coastal AC Sleeper",
+    "origin": "Mumbai",
+    "destination": "Goa",
+    "departure_time": "20:00",
+    "arrival_time": "08:00",
+    "duration": "12h 00m",
+    "base_price": 1299,
+    "bus_type": "AC Sleeper",
+    "amenities": [
+      "Blanket",
+      "Pillow",
+      "Charging Point",
+      "Water Bottle"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "A4",
+      "C1",
+      "C2",
+      "E4"
+    ],
+    "rating": 4.6
+  },
+  {
+    "trip_id": "BUS-106",
+    "category": "bus",
+    "operator": "Orange Travels",
+    "service_name": "Deccan Premium Sleeper",
+    "origin": "Bengaluru",
+    "destination": "Hyderabad",
+    "departure_time": "21:15",
+    "arrival_time": "06:30",
+    "duration": "9h 15m",
+    "base_price": 1099,
+    "bus_type": "AC Sleeper",
+    "amenities": [
+      "Wi-Fi",
+      "Blanket",
+      "Snacks",
+      "Charging Point"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "B1",
+      "B2",
+      "D2",
+      "E3"
+    ],
+    "rating": 4.8
+  },
+  {
+    "trip_id": "BUS-107",
+    "category": "bus",
+    "operator": "SRS Travels",
+    "service_name": "Southern Star Multi-Axle",
+    "origin": "Bengaluru",
+    "destination": "Goa",
+    "departure_time": "20:30",
+    "arrival_time": "07:45",
+    "duration": "11h 15m",
+    "base_price": 1249,
+    "bus_type": "AC Sleeper",
+    "amenities": [
+      "Charging Point",
+      "Blanket",
+      "GPS Tracking"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "A1",
+      "D3",
+      "F1"
+    ],
+    "rating": 4.3
+  },
+  {
+    "trip_id": "BUS-108",
+    "category": "bus",
+    "operator": "KSRTC Airavat",
+    "service_name": "Club Class AC Coach",
+    "origin": "Bengaluru",
+    "destination": "Kochi",
+    "departure_time": "21:00",
+    "arrival_time": "07:30",
+    "duration": "10h 30m",
+    "base_price": 1150,
+    "bus_type": "AC Semi-Sleeper",
+    "amenities": [
+      "Water Bottle",
+      "Blanket",
+      "Recliner Seats"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "C2",
+      "C3",
+      "E2"
+    ],
+    "rating": 4.5
+  },
+  {
+    "trip_id": "BUS-109",
+    "category": "bus",
+    "operator": "IntrCity SmartBus",
+    "service_name": "Highway Lounge Seater",
+    "origin": "Chennai",
+    "destination": "Bengaluru",
+    "departure_time": "06:00",
+    "arrival_time": "12:15",
+    "duration": "6h 15m",
+    "base_price": 749,
+    "bus_type": "AC Seater",
+    "amenities": [
+      "Wi-Fi",
+      "Charging Point",
+      "Water Bottle"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "A3",
+      "B4",
+      "F4"
+    ],
+    "rating": 4.4
+  },
+  {
+    "trip_id": "BUS-110",
+    "category": "bus",
+    "operator": "Zingbus",
+    "service_name": "Pink City Night Express",
+    "origin": "Jaipur",
+    "destination": "Delhi",
+    "departure_time": "22:00",
+    "arrival_time": "03:30",
+    "duration": "5h 30m",
+    "base_price": 729,
+    "bus_type": "AC Sleeper",
+    "amenities": [
+      "Blanket",
+      "Charging Point",
+      "GPS Tracking"
+    ],
+    "total_seats": 24,
+    "prebooked_seats": [
+      "A2",
+      "D1",
+      "E1"
+    ],
+    "rating": 4.5
+  },
+  {
+    "trip_id": "FLT-201",
+    "category": "flight",
+    "operator": "IndiGo",
+    "service_name": "6E-2145",
+    "origin": "Delhi",
+    "destination": "Mumbai",
+    "departure_time": "07:15",
+    "arrival_time": "09:30",
+    "duration": "2h 15m",
+    "stops": "Non-stop",
+    "base_price": 4650,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin",
+    "seats_available": 34,
+    "rating": 4.5
+  },
+  {
+    "trip_id": "FLT-202",
+    "category": "flight",
+    "operator": "Air India",
+    "service_name": "AI-805",
+    "origin": "Delhi",
+    "destination": "Mumbai",
+    "departure_time": "17:40",
+    "arrival_time": "20:00",
+    "duration": "2h 20m",
+    "stops": "Non-stop",
+    "base_price": 5290,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin + Meal",
+    "seats_available": 22,
+    "rating": 4.6
+  },
+  {
+    "trip_id": "FLT-203",
+    "category": "flight",
+    "operator": "Akasa Air",
+    "service_name": "QP-1308",
+    "origin": "Delhi",
+    "destination": "Goa",
+    "departure_time": "10:20",
+    "arrival_time": "12:55",
+    "duration": "2h 35m",
+    "stops": "Non-stop",
+    "base_price": 5499,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin",
+    "seats_available": 28,
+    "rating": 4.4
+  },
+  {
+    "trip_id": "FLT-204",
+    "category": "flight",
+    "operator": "IndiGo",
+    "service_name": "6E-6412",
+    "origin": "Mumbai",
+    "destination": "Bengaluru",
+    "departure_time": "08:45",
+    "arrival_time": "10:30",
+    "duration": "1h 45m",
+    "stops": "Non-stop",
+    "base_price": 3890,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin",
+    "seats_available": 40,
+    "rating": 4.5
+  },
+  {
+    "trip_id": "FLT-205",
+    "category": "flight",
+    "operator": "Air India Express",
+    "service_name": "IX-1182",
+    "origin": "Bengaluru",
+    "destination": "Kochi",
+    "departure_time": "13:10",
+    "arrival_time": "14:25",
+    "duration": "1h 15m",
+    "stops": "Non-stop",
+    "base_price": 2799,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin",
+    "seats_available": 19,
+    "rating": 4.3
+  },
+  {
+    "trip_id": "FLT-206",
+    "category": "flight",
+    "operator": "SpiceJet",
+    "service_name": "SG-412",
+    "origin": "Delhi",
+    "destination": "Jaipur",
+    "departure_time": "06:10",
+    "arrival_time": "07:10",
+    "duration": "1h 00m",
+    "stops": "Non-stop",
+    "base_price": 2499,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin",
+    "seats_available": 16,
+    "rating": 4.1
+  },
+  {
+    "trip_id": "FLT-207",
+    "category": "flight",
+    "operator": "Air India",
+    "service_name": "AI-542",
+    "origin": "Hyderabad",
+    "destination": "Delhi",
+    "departure_time": "15:25",
+    "arrival_time": "17:50",
+    "duration": "2h 25m",
+    "stops": "Non-stop",
+    "base_price": 4950,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin + Meal",
+    "seats_available": 25,
+    "rating": 4.5
+  },
+  {
+    "trip_id": "FLT-208",
+    "category": "flight",
+    "operator": "IndiGo",
+    "service_name": "6E-781",
+    "origin": "Chennai",
+    "destination": "Kolkata",
+    "departure_time": "11:00",
+    "arrival_time": "13:20",
+    "duration": "2h 20m",
+    "stops": "Non-stop",
+    "base_price": 4399,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin",
+    "seats_available": 31,
+    "rating": 4.4
+  },
+  {
+    "trip_id": "FLT-209",
+    "category": "flight",
+    "operator": "Akasa Air",
+    "service_name": "QP-1519",
+    "origin": "Mumbai",
+    "destination": "Goa",
+    "departure_time": "14:40",
+    "arrival_time": "15:55",
+    "duration": "1h 15m",
+    "stops": "Non-stop",
+    "base_price": 3199,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin",
+    "seats_available": 27,
+    "rating": 4.6
+  },
+  {
+    "trip_id": "FLT-210",
+    "category": "flight",
+    "operator": "Air India",
+    "service_name": "AI-672",
+    "origin": "Bengaluru",
+    "destination": "Jaipur",
+    "departure_time": "09:15",
+    "arrival_time": "13:10",
+    "duration": "3h 55m",
+    "stops": "1 Stop (Mumbai)",
+    "base_price": 5890,
+    "cabin_class": "Economy",
+    "baggage": "15 kg check-in + 7 kg cabin",
+    "seats_available": 14,
+    "rating": 4.2
+  },
+  {
+    "trip_id": "TRN-301",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "12952",
+    "service_name": "Mumbai Rajdhani Express",
+    "origin": "Delhi",
+    "destination": "Mumbai",
+    "departure_time": "16:55",
+    "arrival_time": "08:35",
+    "duration": "15h 40m",
+    "base_price": 2150,
+    "classes": {
+      "3A": {
+        "label": "AC 3-Tier (3A)",
+        "price": 2150,
+        "available": 42
+      },
+      "2A": {
+        "label": "AC 2-Tier (2A)",
+        "price": 3080,
+        "available": 18
+      },
+      "1A": {
+        "label": "AC First Class (1A)",
+        "price": 5190,
+        "available": 8
+      }
+    },
+    "rating": 4.8
+  },
+  {
+    "trip_id": "TRN-302",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "12015",
+    "service_name": "Ajmer Shatabdi Express",
+    "origin": "Delhi",
+    "destination": "Jaipur",
+    "departure_time": "06:10",
+    "arrival_time": "10:40",
+    "duration": "4h 30m",
+    "base_price": 865,
+    "classes": {
+      "CC": {
+        "label": "AC Chair Car (CC)",
+        "price": 865,
+        "available": 55
+      },
+      "EC": {
+        "label": "Executive Chair Car (EC)",
+        "price": 1620,
+        "available": 14
+      }
+    },
+    "rating": 4.7
+  },
+  {
+    "trip_id": "TRN-303",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "22221",
+    "service_name": "CSMT Vande Bharat Express",
+    "origin": "Mumbai",
+    "destination": "Pune",
+    "departure_time": "07:05",
+    "arrival_time": "10:15",
+    "duration": "3h 10m",
+    "base_price": 760,
+    "classes": {
+      "CC": {
+        "label": "AC Chair Car (CC)",
+        "price": 760,
+        "available": 48
+      },
+      "EC": {
+        "label": "Executive Chair Car (EC)",
+        "price": 1420,
+        "available": 12
+      }
+    },
+    "rating": 4.9
+  },
+  {
+    "trip_id": "TRN-304",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "22229",
+    "service_name": "Madgaon Vande Bharat Express",
+    "origin": "Mumbai",
+    "destination": "Goa",
+    "departure_time": "05:25",
+    "arrival_time": "13:10",
+    "duration": "7h 45m",
+    "base_price": 1495,
+    "classes": {
+      "CC": {
+        "label": "AC Chair Car (CC)",
+        "price": 1495,
+        "available": 36
+      },
+      "EC": {
+        "label": "Executive Chair Car (EC)",
+        "price": 2740,
+        "available": 10
+      }
+    },
+    "rating": 4.8
+  },
+  {
+    "trip_id": "TRN-305",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "12786",
+    "service_name": "Kacheguda SF Express",
+    "origin": "Bengaluru",
+    "destination": "Hyderabad",
+    "departure_time": "18:20",
+    "arrival_time": "05:30",
+    "duration": "11h 10m",
+    "base_price": 385,
+    "classes": {
+      "SL": {
+        "label": "Sleeper Class (SL)",
+        "price": 385,
+        "available": 74
+      },
+      "3A": {
+        "label": "AC 3-Tier (3A)",
+        "price": 1020,
+        "available": 28
+      },
+      "2A": {
+        "label": "AC 2-Tier (2A)",
+        "price": 1460,
+        "available": 16
+      }
+    },
+    "rating": 4.4
+  },
+  {
+    "trip_id": "TRN-306",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "12627",
+    "service_name": "Karnataka Express",
+    "origin": "Bengaluru",
+    "destination": "Delhi",
+    "departure_time": "19:20",
+    "arrival_time": "09:00",
+    "duration": "37h 40m",
+    "base_price": 845,
+    "classes": {
+      "SL": {
+        "label": "Sleeper Class (SL)",
+        "price": 845,
+        "available": 60
+      },
+      "3A": {
+        "label": "AC 3-Tier (3A)",
+        "price": 2240,
+        "available": 22
+      },
+      "2A": {
+        "label": "AC 2-Tier (2A)",
+        "price": 3210,
+        "available": 11
+      }
+    },
+    "rating": 4.5
+  },
+  {
+    "trip_id": "TRN-307",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "12695",
+    "service_name": "Thiruvananthapuram Mail",
+    "origin": "Chennai",
+    "destination": "Kochi",
+    "departure_time": "15:20",
+    "arrival_time": "02:55",
+    "duration": "11h 35m",
+    "base_price": 415,
+    "classes": {
+      "SL": {
+        "label": "Sleeper Class (SL)",
+        "price": 415,
+        "available": 68
+      },
+      "3A": {
+        "label": "AC 3-Tier (3A)",
+        "price": 1110,
+        "available": 25
+      },
+      "2A": {
+        "label": "AC 2-Tier (2A)",
+        "price": 1590,
+        "available": 14
+      }
+    },
+    "rating": 4.4
+  },
+  {
+    "trip_id": "TRN-308",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "12840",
+    "service_name": "Howrah Mail",
+    "origin": "Chennai",
+    "destination": "Kolkata",
+    "departure_time": "19:00",
+    "arrival_time": "22:50",
+    "duration": "27h 50m",
+    "base_price": 690,
+    "classes": {
+      "SL": {
+        "label": "Sleeper Class (SL)",
+        "price": 690,
+        "available": 52
+      },
+      "3A": {
+        "label": "AC 3-Tier (3A)",
+        "price": 1820,
+        "available": 20
+      },
+      "2A": {
+        "label": "AC 2-Tier (2A)",
+        "price": 2610,
+        "available": 9
+      }
+    },
+    "rating": 4.3
+  },
+  {
+    "trip_id": "TRN-309",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "12414",
+    "service_name": "Pooja SF Express",
+    "origin": "Jaipur",
+    "destination": "Delhi",
+    "departure_time": "16:10",
+    "arrival_time": "21:20",
+    "duration": "5h 10m",
+    "base_price": 265,
+    "classes": {
+      "SL": {
+        "label": "Sleeper Class (SL)",
+        "price": 265,
+        "available": 80
+      },
+      "3A": {
+        "label": "AC 3-Tier (3A)",
+        "price": 695,
+        "available": 30
+      },
+      "2A": {
+        "label": "AC 2-Tier (2A)",
+        "price": 995,
+        "available": 12
+      }
+    },
+    "rating": 4.3
+  },
+  {
+    "trip_id": "TRN-310",
+    "category": "train",
+    "operator": "Indian Railways",
+    "train_number": "22436",
+    "service_name": "Varanasi Vande Bharat",
+    "origin": "Delhi",
+    "destination": "Varanasi",
+    "departure_time": "06:00",
+    "arrival_time": "14:00",
+    "duration": "8h 00m",
+    "base_price": 1750,
+    "classes": {
+      "CC": {
+        "label": "AC Chair Car (CC)",
+        "price": 1750,
+        "available": 44
+      },
+      "EC": {
+        "label": "Executive Chair Car (EC)",
+        "price": 3290,
+        "available": 10
+      }
+    },
+    "rating": 4.9
+  }
+]
